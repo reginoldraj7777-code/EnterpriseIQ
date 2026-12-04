@@ -1,0 +1,66 @@
+// Run each EVALUATE result; pcts are ratios except explicitly named pp change.
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "Current cohort", [Current Period],
+        "Previous cohort", [Previous Period],
+        "Revenue EUR", [Current Net Revenue],
+        "Previous revenue EUR", [Previous Net Revenue],
+        "Revenue growth", [Revenue Growth %],
+        "Profit change EUR", [Gross Profit Change],
+        "Margin movement pp", [Gross Margin Percentage-Point Change]
+    ), TREATAS({"2026-02"}, 'Date'[YearMonth])
+)
+
+EVALUATE
+CALCULATETABLE(
+    ROW("January revenue", [Current Net Revenue],
+        "Previous revenue must be BLANK", [Previous Net Revenue],
+        "Growth must be BLANK", [Revenue Growth %]),
+    TREATAS({"2026-01"}, 'Date'[YearMonth])
+)
+
+EVALUATE
+CALCULATETABLE(
+    ROW("Revenue must be BLANK", [Net Revenue],
+        "Margin must be BLANK", [Gross Margin %],
+        "Current period must be BLANK", [Current Period],
+        "Repeat rate must be BLANK", [Repeat Purchase Rate],
+        "Pass", ISBLANK([Current Period]) && ISBLANK([Net Revenue]) && ISBLANK([Repeat Purchase Rate])),
+    TREATAS({"2026-03"}, 'Date'[YearMonth])
+)
+
+// Group first, then inspect C004. Pre-filtering the model to C004 here
+// would simulate a customer slicer instead of a customer row in the visual.
+EVALUATE
+VAR customerRows =
+    SUMMARIZECOLUMNS(
+        Customers[customer_id], Customers[segment],
+        TREATAS({"2026-01","2026-02"}, 'Date'[YearMonth]),
+        "Selected cohort", [Current Period], "Current revenue", [Current Net Revenue],
+        "Previous revenue", [Previous Net Revenue]
+    )
+RETURN
+    ADDCOLUMNS(
+        FILTER(customerRows, Customers[customer_id] = "C004"),
+        "Pass", [Selected cohort] == DATE(2026,2,1) && ISBLANK([Current revenue]) && [Previous revenue] == 535
+    )
+
+// An explicit customer selection changes the eligible population.
+EVALUATE
+CALCULATETABLE(
+    ROW("Selected cohort", [Current Period], "Current revenue", [Current Net Revenue],
+        "Pass", [Current Period] == DATE(2026,1,1) && [Current Net Revenue] == 535),
+    TREATAS({"C004"}, Customers[customer_id]),
+    TREATAS({"2026-01","2026-02"}, 'Date'[YearMonth])
+)
+
+// Strict equality distinguishes numeric zero from BLANK.
+EVALUATE
+CALCULATETABLE(
+    ROW("Active customers", [Active Customers], "Completed orders", [Completed Orders],
+        "Repeat rate", [Repeat Purchase Rate],
+        "Pass", [Active Customers] == 7 && [Completed Orders] == 7 && [Repeat Purchase Rate] == 0),
+    TREATAS({"2026-01"}, 'Date'[YearMonth]), TREATAS({"East"}, Regions[region_name]),
+    TREATAS({"Store"}, Channels[channel_name])
+)

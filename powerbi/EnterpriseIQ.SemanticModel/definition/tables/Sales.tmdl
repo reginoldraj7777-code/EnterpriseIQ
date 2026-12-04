@@ -1,0 +1,174 @@
+table Sales
+	lineageTag: f73b7be7-cfbd-4034-b7b6-3a94ac34920f
+
+	column order_item_id
+		dataType: string
+		lineageTag: 247c95d1-5247-41a2-a23a-ff5b4d42d68a
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column order_id
+		dataType: string
+		lineageTag: 167c6977-ee31-4422-b4d7-9d5c6f1d526a
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column product_id
+		dataType: string
+		lineageTag: 1f9eadac-7c1c-4db2-80be-9fd4a5261d51
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column cost_id
+		dataType: string
+		lineageTag: 05e96b2a-1edc-4db5-916f-f4dad10450b1
+		summarizeBy: none
+		sourceColumn: cost_id
+
+	column promotion_id
+		dataType: string
+		lineageTag: 7d481ad3-c37c-419f-849b-ff17dbaa1db9
+		summarizeBy: none
+		sourceColumn: promotion_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 0256f0bb-3d03-4efc-8784-05f316c050d8
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column region_id
+		dataType: string
+		lineageTag: a51726f9-1f69-428e-afef-4d92b2dc99c8
+		summarizeBy: none
+		sourceColumn: region_id
+
+	column channel_id
+		dataType: string
+		lineageTag: d0b36efe-b626-4853-beef-44f278a44177
+		summarizeBy: none
+		sourceColumn: channel_id
+
+	column ordered_on
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: bca795de-1df9-4476-a1a9-51d84711ae8c
+		summarizeBy: none
+		sourceColumn: ordered_on
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column period
+		dataType: string
+		lineageTag: b9390576-e3c1-4b62-8900-8d0126d832ec
+		summarizeBy: none
+		sourceColumn: period
+
+	column currency
+		dataType: string
+		lineageTag: b780fe63-18d6-49b5-9a2b-eee46f6b17c0
+		summarizeBy: none
+		sourceColumn: currency
+
+	column source_load_id
+		dataType: string
+		isHidden
+		lineageTag: fa8007a7-21c8-41bd-aaba-f8f5e55c6416
+		summarizeBy: none
+		sourceColumn: source_load_id
+
+	column sold_quantity
+		dataType: int64
+		lineageTag: e843df53-1ecf-4cee-8401-91bcc0c93991
+		summarizeBy: none
+		sourceColumn: sold_quantity
+
+	column returned_quantity
+		dataType: int64
+		lineageTag: 6e2e5f47-cd6a-4c9a-9223-73f923ef0f00
+		summarizeBy: none
+		sourceColumn: returned_quantity
+
+	column restocked_quantity
+		dataType: int64
+		lineageTag: b6c263bb-2a79-40e0-99be-4ad7ce5a84ac
+		summarizeBy: none
+		sourceColumn: restocked_quantity
+
+	column unit_price_cents
+		dataType: int64
+		isHidden
+		lineageTag: dac15b87-361a-422c-8406-77aa3e0a838d
+		summarizeBy: none
+		sourceColumn: unit_price_cents
+
+	column unit_discount_cents
+		dataType: int64
+		isHidden
+		lineageTag: 39d458fa-2ac1-402d-b64e-ebb0cb9db964
+		summarizeBy: none
+		sourceColumn: unit_discount_cents
+
+	column unit_cost_cents
+		dataType: int64
+		isHidden
+		lineageTag: f2804cda-5c1a-4a52-84a8-bebe7544324f
+		summarizeBy: none
+		sourceColumn: unit_cost_cents
+
+	column gross_sales_cents
+		dataType: int64
+		isHidden
+		lineageTag: f3f8b132-9024-49df-9977-ba8c36710bb4
+		summarizeBy: none
+		sourceColumn: gross_sales_cents
+
+	column discounts_cents
+		dataType: int64
+		isHidden
+		lineageTag: ab41bbe0-ccb1-49f5-a733-898348afdbfa
+		summarizeBy: none
+		sourceColumn: discounts_cents
+
+	column refunds_cents
+		dataType: int64
+		isHidden
+		lineageTag: 5dce77d1-666e-44d9-a50f-7d3ef291a1db
+		summarizeBy: none
+		sourceColumn: refunds_cents
+
+	column cogs_cents
+		dataType: int64
+		isHidden
+		lineageTag: f753698a-0717-4a11-a9ef-a0a483841983
+		summarizeBy: none
+		sourceColumn: cogs_cents
+
+	column net_revenue_cents
+		dataType: int64
+		isHidden
+		lineageTag: 0778fa7d-ff25-45d3-bd12-acf134eb1875
+		summarizeBy: none
+		sourceColumn: net_revenue_cents
+
+	column gross_profit_cents
+		dataType: int64
+		isHidden
+		lineageTag: 74a206db-9c2e-463a-8ac1-a0b656085a8c
+		summarizeBy: none
+		sourceColumn: gross_profit_cents
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Raw = if ConnectionMode = "PostgreSQL" then
+				        PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties=false, CommandTimeout=#duration(0,0,2,0)]){[Schema="e2_marts",Item="fct_sales"]}[Data]
+				    else if ConnectionMode = "Verified CSV fallback" then
+				        Table.PromoteHeaders(Csv.Document(File.Contents(ExportFolder & "\SYNTHETIC_fct_sales.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true])
+				    else error "Choose PostgreSQL or Verified CSV fallback explicitly",
+				    Nullable = if Table.HasColumns(Raw, "promotion_id") then Table.ReplaceValue(Raw, "", null, Replacer.ReplaceValue, {"promotion_id"}) else Raw,
+				    Typed = Table.TransformColumnTypes(Nullable, {{"order_item_id", type text}, {"order_id", type text}, {"product_id", type text}, {"cost_id", type text}, {"promotion_id", type text}, {"customer_id", type text}, {"region_id", type text}, {"channel_id", type text}, {"ordered_on", type date}, {"period", type text}, {"currency", type text}, {"source_load_id", type text}, {"sold_quantity", Int64.Type}, {"returned_quantity", Int64.Type}, {"restocked_quantity", Int64.Type}, {"unit_price_cents", Int64.Type}, {"unit_discount_cents", Int64.Type}, {"unit_cost_cents", Int64.Type}, {"gross_sales_cents", Int64.Type}, {"discounts_cents", Int64.Type}, {"refunds_cents", Int64.Type}, {"cogs_cents", Int64.Type}, {"net_revenue_cents", Int64.Type}, {"gross_profit_cents", Int64.Type}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,211 @@
+{
+  "query03_1": [
+    {
+      "Date[YearMonth]": "2026-01",
+      "Regions[region_id]": "R1",
+      "[Revenue EUR]": 9032.5,
+      "[Profit EUR]": 3508.5,
+      "[Margin]": 0.3884306670357044,
+      "[Orders]": 28
+    },
+    {
+      "Date[YearMonth]": "2026-01",
+      "Regions[region_id]": "R2",
+      "[Revenue EUR]": 7947.5,
+      "[Profit EUR]": 3019.5,
+      "[Margin]": 0.37993079584775086,
+      "[Orders]": 27
+    },
+    {
+      "Date[YearMonth]": "2026-01",
+      "Regions[region_id]": "R3",
+      "[Revenue EUR]": 11567.5,
+      "[Profit EUR]": 4455.5,
+      "[Margin]": 0.38517397881996973,
+      "[Orders]": 35
+    },
+    {
+      "Date[YearMonth]": "2026-01",
+      "Regions[region_id]": "R4",
+      "[Revenue EUR]": 9850.0,
+      "[Profit EUR]": 3730.0,
+      "[Margin]": 0.3786802030456853,
+      "[Orders]": 28
+    },
+    {
+      "Date[YearMonth]": "2026-02",
+      "Regions[region_id]": "R1",
+      "[Revenue EUR]": 7480.0,
+      "[Profit EUR]": 96.0,
+      "[Margin]": 0.012834224598930482,
+      "[Orders]": 35
+    },
+    {
+      "Date[YearMonth]": "2026-02",
+      "Regions[region_id]": "R2",
+      "[Revenue EUR]": 9217.5,
+      "[Profit EUR]": 589.5,
+      "[Margin]": 0.06395443449959316,
+      "[Orders]": 41
+    },
+    {
+      "Date[YearMonth]": "2026-02",
+      "Regions[region_id]": "R3",
+      "[Revenue EUR]": 14217.5,
+      "[Profit EUR]": 349.5,
+      "[Margin]": 0.024582380868647793,
+      "[Orders]": 54
+    },
+    {
+      "Date[YearMonth]": "2026-02",
+      "Regions[region_id]": "R4",
+      "[Revenue EUR]": 11060.0,
+      "[Profit EUR]": 20.0,
+      "[Margin]": 0.0018083182640144665,
+      "[Orders]": 46
+    }
+  ],
+  "query03_2": [
+    {
+      "Date[YearMonth]": "2026-01",
+      "Channels[channel_id]": "CH1",
+      "[Revenue EUR]": 10787.5,
+      "[Profit EUR]": 4163.5,
+      "[Margin]": 0.3859559675550406,
+      "[Orders]": 37
+    },
+    {
+      "Date[YearMonth]": "2026-01",
+      "Channels[channel_id]": "CH2",
+      "[Revenue EUR]": 10470.0,
+      "[Profit EUR]": 3978.0,
+      "[Margin]": 0.3799426934097421,
+      "[Orders]": 28
+    },
+    {
+      "Date[YearMonth]": "2026-01",
+      "Channels[channel_id]": "CH3",
+      "[Revenue EUR]": 17140.0,
+      "[Profit EUR]": 6572.0,
+      "[Margin]": 0.3834305717619603,
+      "[Orders]": 53
+    },
+    {
+      "Date[YearMonth]": "2026-02",
+      "Channels[channel_id]": "CH1",
+      "[Revenue EUR]": 14660.0,
+      "[Profit EUR]": 414.0,
+      "[Margin]": 0.02824010914051842,
+      "[Orders]": 64
+    },
+    {
+      "Date[YearMonth]": "2026-02",
+      "Channels[channel_id]": "CH2",
+      "[Revenue EUR]": 15212.5,
+      "[Profit EUR]": 594.5,
+      "[Margin]": 0.039079704190632704,
+      "[Orders]": 58
+    },
+    {
+      "Date[YearMonth]": "2026-02",
+      "Channels[channel_id]": "CH3",
+      "[Revenue EUR]": 12102.5,
+      "[Profit EUR]": 46.5,
+      "[Margin]": 0.0038421813674860564,
+      "[Orders]": 54
+    }
+  ],
+  "query03_3": [
+    {
+      "Date[YearMonth]": "2026-01",
+      "Products[product_id]": "P1",
+      "[Revenue EUR]": 32145.0,
+      "[Profit EUR]": 12525.0,
+      "[Margin]": 0.3896406906206253,
+      "[Orders]": 101
+    },
+    {
+      "Date[YearMonth]": "2026-01",
+      "Products[product_id]": "P2",
+      "[Revenue EUR]": 6252.5,
+      "[Profit EUR]": 2188.5,
+      "[Margin]": 0.3500199920031987,
+      "[Orders]": 50
+    },
+    {
+      "Date[YearMonth]": "2026-02",
+      "Products[product_id]": "P1",
+      "[Revenue EUR]": 22975.0,
+      "[Profit EUR]": 1327.0,
+      "[Margin]": 0.057758433079434165,
+      "[Orders]": 101
+    },
+    {
+      "Date[YearMonth]": "2026-02",
+      "Products[product_id]": "P2",
+      "[Revenue EUR]": 19000.0,
+      "[Profit EUR]": -272.0,
+      "[Margin]": -0.01431578947368421,
+      "[Orders]": 140
+    }
+  ],
+  "query03_4": [
+    {
+      "Profit Bridge[Sort]": 1,
+      "Profit Bridge[Stage]": "Previous profit",
+      "[Amount EUR]": 14713.5,
+      "[Cumulative Profit EUR]": 14713.5
+    },
+    {
+      "Profit Bridge[Sort]": 2,
+      "Profit Bridge[Stage]": "Gross sales change",
+      "[Amount EUR]": 11050.0,
+      "[Cumulative Profit EUR]": 25763.5
+    },
+    {
+      "Profit Bridge[Sort]": 3,
+      "Profit Bridge[Stage]": "Discount change",
+      "[Amount EUR]": -5185.0,
+      "[Cumulative Profit EUR]": 20578.5
+    },
+    {
+      "Profit Bridge[Sort]": 4,
+      "Profit Bridge[Stage]": "Refund change",
+      "[Amount EUR]": -2287.5,
+      "[Cumulative Profit EUR]": 18291.0
+    },
+    {
+      "Profit Bridge[Sort]": 5,
+      "Profit Bridge[Stage]": "COGS change",
+      "[Amount EUR]": -17236.0,
+      "[Cumulative Profit EUR]": 1055.0
+    },
+    {
+      "Profit Bridge[Sort]": 6,
+      "Profit Bridge[Stage]": "Current profit",
+      "[Amount EUR]": 1055.0,
+      "[Cumulative Profit EUR]": 1055.0
+    }
+  ],
+  "slicer": [
+    {
+      "Date[YearMonth]": "2026-01",
+      "[Revenue]": 2575.0,
+      "[Profit]": 1015.0,
+      "[Orders]": 8
+    },
+    {
+      "Date[YearMonth]": "2026-02",
+      "[Revenue]": 3710.0,
+      "[Profit]": 40.0,
+      "[Orders]": 16
+    }
+  ],
+  "cleared": [
+    {
+      "[Revenue]": 41975.0,
+      "[Profit]": 1055.0,
+      "[Orders]": 176
+    }
+  ]
+}

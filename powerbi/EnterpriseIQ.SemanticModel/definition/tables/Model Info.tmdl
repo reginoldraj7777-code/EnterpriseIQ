@@ -1,0 +1,19 @@
+table 'Model Info'
+	lineageTag: 7930120a-54d6-4302-84cd-1b27c6bfb16c
+
+	column 'Source Mode'
+		dataType: string
+		lineageTag: b3f7a7ee-c053-4dcf-a7a4-a6e30276f3a0
+		summarizeBy: none
+		sourceColumn: Source Mode
+
+	column 'Data Label'
+		dataType: string
+		lineageTag: 669eb2c4-9fc7-4b06-b4b2-efdbb6ee3dba
+		summarizeBy: none
+		sourceColumn: Data Label
+
+	partition 'Model Info' = m
+		mode: import
+		source = let Source = #table(type table [#"Source Mode"=text, #"Data Label"=text], {{ConnectionMode, "SYNTHETIC | EUR | order cohorts | returns observed through 15 Mar 2026"}}) in Source
+

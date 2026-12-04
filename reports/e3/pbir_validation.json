@@ -1,0 +1,485 @@
+{
+  "status": "PASS",
+  "checked_files": [
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/page.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_brand/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_channel/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_context/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_kpi_0/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_kpi_1/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_kpi_2/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_kpi_3/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_observation/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_period_note/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_product/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_region/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_revenue_trend/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_slicer_0/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_slicer_1/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_slicer_2/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_title/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/page.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_brand/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_channel_customer/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_context/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_customer_observation/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_customer_table/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_kpi_0/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_kpi_1/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_kpi_2/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_kpi_3/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_orders_trend/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_period_note/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_region_customer/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_slicer_0/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_slicer_1/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_slicer_2/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_title/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/page.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_brand/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_bridge/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_context/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_costs/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_hypothesis/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_kpi_0/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_kpi_1/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_kpi_2/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_kpi_3/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_period_note/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_product_profit/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_segment_profit/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_slicer_0/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_slicer_1/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_slicer_2/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_title/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_verified_findings/visual.json",
+    "powerbi/EnterpriseIQ.Report/definition/pages/pages.json",
+    "powerbi/EnterpriseIQ.Report/definition/report.json",
+    "powerbi/EnterpriseIQ.Report/definition/version.json"
+  ],
+  "visual_count": 49,
+  "theme_validated": true,
+  "measure_count": 58,
+  "projection_count": 66,
+  "model_name_checks": {
+    "tables": {
+      "_Measures": {
+        "columns": [
+          "Anchor"
+        ],
+        "measures": [
+          "Gross Sales",
+          "Discounts",
+          "Merchandise Refunds",
+          "Net Revenue",
+          "Cost of Goods Sold",
+          "Gross Profit",
+          "Gross Margin %",
+          "Completed Orders",
+          "Average Order Value",
+          "Units Sold",
+          "Returned Units",
+          "Active Customers",
+          "Return Rate",
+          "Repeat Purchase Rate",
+          "Current Period",
+          "Previous Period",
+          "Current Gross Sales",
+          "Previous Gross Sales",
+          "Current Discounts",
+          "Previous Discounts",
+          "Current Merchandise Refunds",
+          "Previous Merchandise Refunds",
+          "Current Net Revenue",
+          "Previous Net Revenue",
+          "Current Cost of Goods Sold",
+          "Previous Cost of Goods Sold",
+          "Current Gross Profit",
+          "Previous Gross Profit",
+          "Current Gross Margin %",
+          "Previous Gross Margin %",
+          "Current Completed Orders",
+          "Previous Completed Orders",
+          "Current Average Order Value",
+          "Previous Average Order Value",
+          "Current Active Customers",
+          "Previous Active Customers",
+          "Current Repeat Purchase Rate",
+          "Previous Repeat Purchase Rate",
+          "Current Return Rate",
+          "Previous Return Rate",
+          "Current Units Sold",
+          "Previous Units Sold",
+          "Revenue Growth %",
+          "Period-over-Period Change",
+          "Gross Profit Change",
+          "Gross Margin Percentage-Point Change",
+          "Regional Contribution",
+          "Channel Contribution",
+          "Product Contribution",
+          "Discount Rate",
+          "Refund Value Rate",
+          "COGS to Revenue",
+          "Bridge Amount",
+          "Bridge Cumulative Profit",
+          "Report Context",
+          "Executive Observation",
+          "Verified Findings",
+          "Commercial Observation"
+        ]
+      },
+      "Channels": {
+        "columns": [
+          "channel_id",
+          "channel_name",
+          "source_load_id",
+          "source_row"
+        ],
+        "measures": []
+      },
+      "Customers": {
+        "columns": [
+          "customer_id",
+          "region_id",
+          "segment",
+          "created_on",
+          "source_load_id",
+          "source_row"
+        ],
+        "measures": []
+      },
+      "Date": {
+        "columns": [
+          "Date",
+          "Year",
+          "MonthNumber",
+          "MonthName",
+          "YearMonth",
+          "MonthStart",
+          "MonthSort"
+        ],
+        "measures": []
+      },
+      "Model Info": {
+        "columns": [
+          "Source Mode",
+          "Data Label"
+        ],
+        "measures": []
+      },
+      "Products": {
+        "columns": [
+          "product_id",
+          "product_name",
+          "category",
+          "list_price_cents",
+          "source_load_id",
+          "source_row"
+        ],
+        "measures": []
+      },
+      "Profit Bridge": {
+        "columns": [
+          "Stage",
+          "Sort"
+        ],
+        "measures": []
+      },
+      "Promotions": {
+        "columns": [
+          "promotion_id",
+          "promotion_name",
+          "valid_from",
+          "valid_to",
+          "discount_bps",
+          "source_load_id",
+          "source_row"
+        ],
+        "measures": []
+      },
+      "Regions": {
+        "columns": [
+          "region_id",
+          "region_name",
+          "source_load_id",
+          "source_row"
+        ],
+        "measures": []
+      },
+      "Sales": {
+        "columns": [
+          "order_item_id",
+          "order_id",
+          "product_id",
+          "cost_id",
+          "promotion_id",
+          "customer_id",
+          "region_id",
+          "channel_id",
+          "ordered_on",
+          "period",
+          "currency",
+          "source_load_id",
+          "sold_quantity",
+          "returned_quantity",
+          "restocked_quantity",
+          "unit_price_cents",
+          "unit_discount_cents",
+          "unit_cost_cents",
+          "gross_sales_cents",
+          "discounts_cents",
+          "refunds_cents",
+          "cogs_cents",
+          "net_revenue_cents",
+          "gross_profit_cents"
+        ],
+        "measures": []
+      }
+    },
+    "measure_count": 58,
+    "reserved_and_duplicate_name_checks": "PASS"
+  },
+  "measure_dependencies": {
+    "Gross Sales": [],
+    "Discounts": [],
+    "Merchandise Refunds": [],
+    "Net Revenue": [],
+    "Cost of Goods Sold": [],
+    "Gross Profit": [],
+    "Gross Margin %": [
+      "Gross Profit",
+      "Net Revenue"
+    ],
+    "Completed Orders": [],
+    "Average Order Value": [
+      "Net Revenue",
+      "Completed Orders"
+    ],
+    "Units Sold": [],
+    "Returned Units": [],
+    "Active Customers": [],
+    "Return Rate": [
+      "Returned Units",
+      "Units Sold"
+    ],
+    "Repeat Purchase Rate": [
+      "Completed Orders",
+      "Active Customers"
+    ],
+    "Current Period": [],
+    "Previous Period": [
+      "Current Period",
+      "Current Period"
+    ],
+    "Current Gross Sales": [
+      "Current Period",
+      "Gross Sales"
+    ],
+    "Previous Gross Sales": [
+      "Previous Period",
+      "Gross Sales"
+    ],
+    "Current Discounts": [
+      "Current Period",
+      "Discounts"
+    ],
+    "Previous Discounts": [
+      "Previous Period",
+      "Discounts"
+    ],
+    "Current Merchandise Refunds": [
+      "Current Period",
+      "Merchandise Refunds"
+    ],
+    "Previous Merchandise Refunds": [
+      "Previous Period",
+      "Merchandise Refunds"
+    ],
+    "Current Net Revenue": [
+      "Current Period",
+      "Net Revenue"
+    ],
+    "Previous Net Revenue": [
+      "Previous Period",
+      "Net Revenue"
+    ],
+    "Current Cost of Goods Sold": [
+      "Current Period",
+      "Cost of Goods Sold"
+    ],
+    "Previous Cost of Goods Sold": [
+      "Previous Period",
+      "Cost of Goods Sold"
+    ],
+    "Current Gross Profit": [
+      "Current Period",
+      "Gross Profit"
+    ],
+    "Previous Gross Profit": [
+      "Previous Period",
+      "Gross Profit"
+    ],
+    "Current Gross Margin %": [
+      "Current Period",
+      "Gross Margin %"
+    ],
+    "Previous Gross Margin %": [
+      "Previous Period",
+      "Gross Margin %"
+    ],
+    "Current Completed Orders": [
+      "Current Period",
+      "Completed Orders"
+    ],
+    "Previous Completed Orders": [
+      "Previous Period",
+      "Completed Orders"
+    ],
+    "Current Average Order Value": [
+      "Current Period",
+      "Average Order Value"
+    ],
+    "Previous Average Order Value": [
+      "Previous Period",
+      "Average Order Value"
+    ],
+    "Current Active Customers": [
+      "Current Period",
+      "Active Customers"
+    ],
+    "Previous Active Customers": [
+      "Previous Period",
+      "Active Customers"
+    ],
+    "Current Repeat Purchase Rate": [
+      "Current Period",
+      "Repeat Purchase Rate"
+    ],
+    "Previous Repeat Purchase Rate": [
+      "Previous Period",
+      "Repeat Purchase Rate"
+    ],
+    "Current Return Rate": [
+      "Current Period",
+      "Return Rate"
+    ],
+    "Previous Return Rate": [
+      "Previous Period",
+      "Return Rate"
+    ],
+    "Current Units Sold": [
+      "Current Period",
+      "Units Sold"
+    ],
+    "Previous Units Sold": [
+      "Previous Period",
+      "Units Sold"
+    ],
+    "Revenue Growth %": [
+      "Previous Net Revenue",
+      "Current Net Revenue",
+      "Previous Net Revenue",
+      "Previous Net Revenue"
+    ],
+    "Period-over-Period Change": [
+      "Previous Net Revenue",
+      "Current Net Revenue",
+      "Previous Net Revenue"
+    ],
+    "Gross Profit Change": [
+      "Previous Gross Profit",
+      "Current Gross Profit",
+      "Previous Gross Profit"
+    ],
+    "Gross Margin Percentage-Point Change": [
+      "Previous Gross Margin %",
+      "Current Gross Margin %",
+      "Previous Gross Margin %"
+    ],
+    "Regional Contribution": [
+      "Current Net Revenue",
+      "Current Net Revenue"
+    ],
+    "Channel Contribution": [
+      "Current Net Revenue",
+      "Current Net Revenue"
+    ],
+    "Product Contribution": [
+      "Current Net Revenue",
+      "Current Net Revenue"
+    ],
+    "Discount Rate": [
+      "Current Discounts",
+      "Current Gross Sales"
+    ],
+    "Refund Value Rate": [
+      "Current Merchandise Refunds",
+      "Current Gross Sales",
+      "Current Discounts"
+    ],
+    "COGS to Revenue": [
+      "Current Cost of Goods Sold",
+      "Current Net Revenue"
+    ],
+    "Bridge Amount": [
+      "Previous Gross Profit",
+      "Previous Gross Profit",
+      "Current Gross Sales",
+      "Previous Gross Sales",
+      "Current Discounts",
+      "Previous Discounts",
+      "Current Merchandise Refunds",
+      "Previous Merchandise Refunds",
+      "Current Cost of Goods Sold",
+      "Previous Cost of Goods Sold",
+      "Current Gross Profit"
+    ],
+    "Bridge Cumulative Profit": [
+      "Previous Gross Profit",
+      "Current Gross Profit",
+      "Previous Gross Profit",
+      "Bridge Amount"
+    ],
+    "Report Context": [],
+    "Executive Observation": [
+      "Current Period",
+      "Current Period",
+      "Current Net Revenue",
+      "Current Gross Profit",
+      "Current Gross Margin %",
+      "Previous Net Revenue",
+      "Revenue Growth %",
+      "Gross Margin Percentage-Point Change"
+    ],
+    "Verified Findings": [
+      "Previous Gross Profit",
+      "Gross Profit Change",
+      "Current Cost of Goods Sold",
+      "Previous Cost of Goods Sold",
+      "Current Discounts",
+      "Previous Discounts",
+      "Current Merchandise Refunds",
+      "Previous Merchandise Refunds"
+    ],
+    "Commercial Observation": [
+      "Current Period",
+      "Current Active Customers",
+      "Current Completed Orders",
+      "Current Average Order Value"
+    ]
+  },
+  "schema_sha256": {
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json": "1d7644e1df253d1368cb253c03ff37f5771e250671f03f48954a2a8d7e9ae49d",
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json": "3100a762a8a54b3406586385b7862b33da6d5b77b756e230d54c0dc1f1b26dec",
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualConfiguration/2.6.0/schema-embedded.json": "9f2ca7b878885ac0bc873d98586ed8e1a66fef56d68dc8c45d33b9f4841b6f10",
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/formattingObjectDefinitions/1.5.0/schema.json": "e4f0da6e83204f66cf95e4d4b87525a9ad3c4f618507c72dda14f732385b7a69",
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/semanticQuery/1.4.0/schema.json": "29337fce9befb4a5f17f5933a7229e499a55aeca50e0701d8b9aab2ed3bac19b",
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/filterConfiguration/1.3.0/schema-embedded.json": "f1a3cd65f2b03ffa5cbe08a3fe0db252ae547c0616d2d3b2cbb241babf9eaa78",
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json": "028e548d85c17f107cf4d6011ec2066afb118693117d2da2561e9024796ab009",
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json": "0db50059e26a53a974ab4eaa73996b8d6a6508594f1943e5188ee1dcb9b06d6a",
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/versionMetadata/1.0.0/schema.json": "c7872faf5d4ef4e5e63b92e8edbe667a2abc57ef20f49cb220a0204bbc165db8"
+  },
+  "theme_schema_sha256": "8506c83b877d20bcd8a55dfe084e941caf714444df9addc2f68b2c63a58dc0a6",
+  "errors": [],
+  "limits": "File/schema/metadata and field-reference checks only; no Desktop opening, refresh, DAX execution, rendering or interaction was performed."
+}

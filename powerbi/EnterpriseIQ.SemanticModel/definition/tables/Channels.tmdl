@@ -1,0 +1,43 @@
+table Channels
+	lineageTag: fa693119-1616-491d-b464-5bca8efcb888
+
+	column channel_id
+		dataType: string
+		lineageTag: bbda8776-5c26-4419-a000-bf866864f951
+		summarizeBy: none
+		sourceColumn: channel_id
+
+	column channel_name
+		dataType: string
+		lineageTag: 66eceead-5549-42b6-b571-3b01fed7c42d
+		summarizeBy: none
+		sourceColumn: channel_name
+
+	column source_load_id
+		dataType: string
+		isHidden
+		lineageTag: e2050e62-d3b3-475c-8352-8c022638ebeb
+		summarizeBy: none
+		sourceColumn: source_load_id
+
+	column source_row
+		dataType: int64
+		isHidden
+		lineageTag: 0b01431d-42d2-4c42-99ac-7bc426eb6860
+		summarizeBy: none
+		sourceColumn: source_row
+
+	partition Channels = m
+		mode: import
+		source =
+				let
+				    Raw = if ConnectionMode = "PostgreSQL" then
+				        PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties=false, CommandTimeout=#duration(0,0,2,0)]){[Schema="e2_marts",Item="dim_channels"]}[Data]
+				    else if ConnectionMode = "Verified CSV fallback" then
+				        Table.PromoteHeaders(Csv.Document(File.Contents(ExportFolder & "\SYNTHETIC_dim_channels.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true])
+				    else error "Choose PostgreSQL or Verified CSV fallback explicitly",
+				    Nullable = if Table.HasColumns(Raw, "promotion_id") then Table.ReplaceValue(Raw, "", null, Replacer.ReplaceValue, {"promotion_id"}) else Raw,
+				    Typed = Table.TransformColumnTypes(Nullable, {{"channel_id", type text}, {"channel_name", type text}, {"source_load_id", type text}, {"source_row", Int64.Type}}, "en-US")
+				in
+				    Typed
+

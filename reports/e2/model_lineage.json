@@ -1,0 +1,206 @@
+{
+  "model.enterpriseiq.channel_performance": {
+    "depends_on": [
+      "model.enterpriseiq.fct_sales"
+    ],
+    "description": "SYNTHETIC order cohorts; grain period, channel_id. Cents; ratio of totals; NULL denominator yields NULL.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"channel_performance\""
+  },
+  "model.enterpriseiq.customer_performance": {
+    "depends_on": [
+      "model.enterpriseiq.fct_sales"
+    ],
+    "description": "SYNTHETIC order cohorts; grain period, customer_id. Cents; ratio of totals; NULL denominator yields NULL.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"customer_performance\""
+  },
+  "model.enterpriseiq.dim_channels": {
+    "depends_on": [
+      "model.enterpriseiq.stg_channels"
+    ],
+    "description": "Synthetic conformed dimension, grain channel_id.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"dim_channels\""
+  },
+  "model.enterpriseiq.dim_customers": {
+    "depends_on": [
+      "model.enterpriseiq.stg_customers"
+    ],
+    "description": "Synthetic conformed dimension, grain customer_id.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"dim_customers\""
+  },
+  "model.enterpriseiq.dim_product_costs": {
+    "depends_on": [
+      "model.enterpriseiq.stg_product_costs"
+    ],
+    "description": "Synthetic conformed dimension, grain cost_id.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"dim_product_costs\""
+  },
+  "model.enterpriseiq.dim_products": {
+    "depends_on": [
+      "model.enterpriseiq.stg_products"
+    ],
+    "description": "Synthetic conformed dimension, grain product_id.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"dim_products\""
+  },
+  "model.enterpriseiq.dim_promotions": {
+    "depends_on": [
+      "model.enterpriseiq.stg_promotions"
+    ],
+    "description": "Synthetic conformed dimension, grain promotion_id.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"dim_promotions\""
+  },
+  "model.enterpriseiq.dim_regions": {
+    "depends_on": [
+      "model.enterpriseiq.stg_regions"
+    ],
+    "description": "Synthetic conformed dimension, grain region_id.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"dim_regions\""
+  },
+  "model.enterpriseiq.fct_orders": {
+    "depends_on": [
+      "model.enterpriseiq.fct_sales",
+      "model.enterpriseiq.stg_payments",
+      "model.enterpriseiq.stg_orders"
+    ],
+    "description": "Synthetic analytical model; exactly one row per order_id.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"fct_orders\""
+  },
+  "model.enterpriseiq.fct_payments": {
+    "depends_on": [
+      "model.enterpriseiq.stg_payments",
+      "model.enterpriseiq.stg_orders"
+    ],
+    "description": "Synthetic analytical model; exactly one row per payment_id.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"fct_payments\""
+  },
+  "model.enterpriseiq.fct_returns": {
+    "depends_on": [
+      "model.enterpriseiq.stg_returns",
+      "model.enterpriseiq.stg_order_items",
+      "model.enterpriseiq.stg_orders"
+    ],
+    "description": "Synthetic analytical model; exactly one row per return_id.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"fct_returns\""
+  },
+  "model.enterpriseiq.fct_sales": {
+    "depends_on": [
+      "model.enterpriseiq.int_sales_lines"
+    ],
+    "description": "Synthetic analytical model; exactly one row per order_item_id.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"fct_sales\""
+  },
+  "model.enterpriseiq.int_returns_by_line": {
+    "depends_on": [
+      "model.enterpriseiq.stg_returns"
+    ],
+    "description": "Synthetic analytical model; exactly one row per order_item_id.",
+    "relation": "\"enterpriseiq\".\"e2_intermediate\".\"int_returns_by_line\""
+  },
+  "model.enterpriseiq.int_sales_lines": {
+    "depends_on": [
+      "model.enterpriseiq.stg_order_items",
+      "model.enterpriseiq.stg_orders",
+      "model.enterpriseiq.stg_product_costs",
+      "model.enterpriseiq.int_returns_by_line"
+    ],
+    "description": "Synthetic analytical model; exactly one row per order_item_id.",
+    "relation": "\"enterpriseiq\".\"e2_intermediate\".\"int_sales_lines\""
+  },
+  "model.enterpriseiq.monthly_commercial_performance": {
+    "depends_on": [
+      "model.enterpriseiq.fct_sales"
+    ],
+    "description": "SYNTHETIC order cohorts; grain period. Cents; ratio of totals; NULL denominator yields NULL.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"monthly_commercial_performance\""
+  },
+  "model.enterpriseiq.product_performance": {
+    "depends_on": [
+      "model.enterpriseiq.fct_sales"
+    ],
+    "description": "SYNTHETIC order cohorts; grain period, product_id. Cents; ratio of totals; NULL denominator yields NULL.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"product_performance\""
+  },
+  "model.enterpriseiq.promotion_performance": {
+    "depends_on": [
+      "model.enterpriseiq.fct_sales"
+    ],
+    "description": "SYNTHETIC order cohorts; grain period, promotion_id. Cents; ratio of totals; NULL denominator yields NULL.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"promotion_performance\""
+  },
+  "model.enterpriseiq.regional_performance": {
+    "depends_on": [
+      "model.enterpriseiq.fct_sales"
+    ],
+    "description": "SYNTHETIC order cohorts; grain period, region_id. Cents; ratio of totals; NULL denominator yields NULL.",
+    "relation": "\"enterpriseiq\".\"e2_marts\".\"regional_performance\""
+  },
+  "model.enterpriseiq.stg_channels": {
+    "depends_on": [
+      "source.enterpriseiq.e1.channels"
+    ],
+    "description": "SYNTHETIC validated channels; one record per channel_id. No filtering or deduplication masks source errors.",
+    "relation": "\"enterpriseiq\".\"e2_staging\".\"stg_channels\""
+  },
+  "model.enterpriseiq.stg_customers": {
+    "depends_on": [
+      "source.enterpriseiq.e1.customers"
+    ],
+    "description": "SYNTHETIC validated customers; one record per customer_id. No filtering or deduplication masks source errors.",
+    "relation": "\"enterpriseiq\".\"e2_staging\".\"stg_customers\""
+  },
+  "model.enterpriseiq.stg_order_items": {
+    "depends_on": [
+      "source.enterpriseiq.e1.order_items"
+    ],
+    "description": "SYNTHETIC validated order_items; one record per order_item_id. No filtering or deduplication masks source errors.",
+    "relation": "\"enterpriseiq\".\"e2_staging\".\"stg_order_items\""
+  },
+  "model.enterpriseiq.stg_orders": {
+    "depends_on": [
+      "source.enterpriseiq.e1.orders"
+    ],
+    "description": "SYNTHETIC validated orders; one record per order_id. No filtering or deduplication masks source errors.",
+    "relation": "\"enterpriseiq\".\"e2_staging\".\"stg_orders\""
+  },
+  "model.enterpriseiq.stg_payments": {
+    "depends_on": [
+      "source.enterpriseiq.e1.payments"
+    ],
+    "description": "SYNTHETIC validated payments; one record per payment_id. No filtering or deduplication masks source errors.",
+    "relation": "\"enterpriseiq\".\"e2_staging\".\"stg_payments\""
+  },
+  "model.enterpriseiq.stg_product_costs": {
+    "depends_on": [
+      "source.enterpriseiq.e1.product_costs"
+    ],
+    "description": "SYNTHETIC validated product_costs; one record per cost_id. No filtering or deduplication masks source errors.",
+    "relation": "\"enterpriseiq\".\"e2_staging\".\"stg_product_costs\""
+  },
+  "model.enterpriseiq.stg_products": {
+    "depends_on": [
+      "source.enterpriseiq.e1.products"
+    ],
+    "description": "SYNTHETIC validated products; one record per product_id. No filtering or deduplication masks source errors.",
+    "relation": "\"enterpriseiq\".\"e2_staging\".\"stg_products\""
+  },
+  "model.enterpriseiq.stg_promotions": {
+    "depends_on": [
+      "source.enterpriseiq.e1.promotions"
+    ],
+    "description": "SYNTHETIC validated promotions; one record per promotion_id. No filtering or deduplication masks source errors.",
+    "relation": "\"enterpriseiq\".\"e2_staging\".\"stg_promotions\""
+  },
+  "model.enterpriseiq.stg_regions": {
+    "depends_on": [
+      "source.enterpriseiq.e1.regions"
+    ],
+    "description": "SYNTHETIC validated regions; one record per region_id. No filtering or deduplication masks source errors.",
+    "relation": "\"enterpriseiq\".\"e2_staging\".\"stg_regions\""
+  },
+  "model.enterpriseiq.stg_returns": {
+    "depends_on": [
+      "source.enterpriseiq.e1.returns"
+    ],
+    "description": "SYNTHETIC validated returns; one record per return_id. No filtering or deduplication masks source errors.",
+    "relation": "\"enterpriseiq\".\"e2_staging\".\"stg_returns\""
+  }
+}

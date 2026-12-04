@@ -1,0 +1,20 @@
+expression ConnectionMode = "PostgreSQL" meta [IsParameterQuery=true, List={"PostgreSQL", "Verified CSV fallback"}, DefaultValue="PostgreSQL", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3968cae5-3987-43b8-8148-2a04ae232b94
+
+	annotation PBI_ResultType = Text
+
+expression PgServer = "127.0.0.1:55432" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 31428013-83e3-4c2a-84d6-57d81768861d
+
+	annotation PBI_ResultType = Text
+
+expression PgDatabase = "enterpriseiq" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4c145d09-f4db-4e67-ae1a-a039c760d43b
+
+	annotation PBI_ResultType = Text
+
+expression ExportFolder = "" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4bbdc03c-4ba6-4da5-b192-c46709c9251b
+
+	annotation PBI_ResultType = Text
+

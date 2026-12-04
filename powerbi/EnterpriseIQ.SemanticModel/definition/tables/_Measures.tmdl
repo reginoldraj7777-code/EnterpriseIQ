@@ -1,0 +1,320 @@
+table _Measures
+	lineageTag: 2a1101dd-e756-4814-b6cf-c0126788e67c
+
+	measure 'Gross Sales' = DIVIDE(SUM(Sales[gross_sales_cents]),100)
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Financial
+		lineageTag: f3fb7102-e8d5-4979-ac5f-f17ca8347de7
+
+	measure Discounts = DIVIDE(SUM(Sales[discounts_cents]),100)
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Financial
+		lineageTag: 0236a418-19b2-40f4-a6c5-6e60cf518a20
+
+	measure 'Merchandise Refunds' = DIVIDE(SUM(Sales[refunds_cents]),100)
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Financial
+		lineageTag: f9a92f8c-3294-41b3-8a14-2f152de699df
+
+	measure 'Net Revenue' = DIVIDE(SUM(Sales[net_revenue_cents]),100)
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Financial
+		lineageTag: 6b3c6f38-74b3-4ef5-bf8f-f8522d565a7d
+
+	measure 'Cost of Goods Sold' = DIVIDE(SUM(Sales[cogs_cents]),100)
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Financial
+		lineageTag: 009ded34-3c30-4058-b899-cd3359631ddb
+
+	measure 'Gross Profit' = DIVIDE(SUM(Sales[gross_profit_cents]),100)
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Financial
+		lineageTag: 5cbea306-4ada-4c9d-b4e2-256c892dde66
+
+	measure 'Gross Margin %' = DIVIDE([Gross Profit],[Net Revenue])
+		formatString: 0.00%;(0.00%);0.00%
+		displayFolder: Financial
+		lineageTag: 4fb1b3c6-1f6d-4863-b5ff-82dbbf711342
+
+	measure 'Completed Orders' = DISTINCTCOUNT(Sales[order_id])
+		formatString: #,0
+		displayFolder: Customers & units
+		lineageTag: f2a85e09-97f8-4518-a579-9bd50eb8fa86
+
+	measure 'Average Order Value' = DIVIDE([Net Revenue],[Completed Orders])
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Customers & units
+		lineageTag: 44ecf735-9b46-4194-8b0d-264344bb3697
+
+	measure 'Units Sold' = SUM(Sales[sold_quantity])
+		formatString: #,0
+		displayFolder: Customers & units
+		lineageTag: fdc8d482-5cf8-44c0-b0e4-fab98c147883
+
+	measure 'Returned Units' = SUM(Sales[returned_quantity])
+		formatString: #,0
+		displayFolder: Customers & units
+		lineageTag: 45411b45-3b6c-462b-84a5-0c678e5c92ed
+
+	measure 'Active Customers' = DISTINCTCOUNT(Sales[customer_id])
+		formatString: #,0
+		displayFolder: Customers & units
+		lineageTag: d6b25009-011d-498c-834d-3d6caa3a2dbc
+
+	measure 'Return Rate' = DIVIDE([Returned Units],[Units Sold])
+		formatString: 0.0%
+		displayFolder: Customers & units
+		lineageTag: 8374aa8d-c666-4ff8-ba64-9ea6f876e208
+
+	measure 'Repeat Purchase Rate' = DIVIDE(COALESCE(COUNTROWS(FILTER(VALUES(Customers[customer_id]), CALCULATE([Completed Orders]) >= 2)), 0), [Active Customers])
+		formatString: 0.0%
+		displayFolder: Customers & units
+		lineageTag: 5a88c274-6b0a-49d8-b69d-e1c9c38895ba
+
+	measure 'Current Period' = VAR latestOrder = CALCULATE(MAX(Sales[ordered_on]), ALLSELECTED('Date'), ALLSELECTED(Customers), ALLSELECTED(Regions), ALLSELECTED(Channels), ALLSELECTED(Products), ALLSELECTED(Promotions)) RETURN IF(NOT ISBLANK(latestOrder), DATE(YEAR(latestOrder), MONTH(latestOrder), 1))
+		formatString: MMM yyyy
+		displayFolder: Period comparison
+		lineageTag: 346c31ab-140e-4cdc-9f54-41e3d442488d
+
+	measure 'Previous Period' = IF(NOT ISBLANK([Current Period]),EDATE([Current Period],-1))
+		formatString: MMM yyyy
+		displayFolder: Period comparison
+		lineageTag: 9edc1cb3-6031-4892-aa9d-53e219597809
+
+	measure 'Current Gross Sales' = VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Gross Sales],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: 40938cbe-fff8-4718-8831-e77c6cf14dc9
+
+	measure 'Previous Gross Sales' = VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Gross Sales],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: fd757fda-1fe7-4906-a8ea-b2cc2c36bdf1
+
+	measure 'Current Discounts' = VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Discounts],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: 8df63527-21e3-478f-bf6c-aebb5ac24325
+
+	measure 'Previous Discounts' = VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Discounts],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: 32e3924a-3672-4424-8291-6e886d1f57b4
+
+	measure 'Current Merchandise Refunds' = VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Merchandise Refunds],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: b32b1536-744c-40d5-a28a-db8f95ba2470
+
+	measure 'Previous Merchandise Refunds' = VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Merchandise Refunds],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: bf58df9b-edc8-4cfd-b775-e44c682f92ad
+
+	measure 'Current Net Revenue' = VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Net Revenue],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: adc11868-9fe0-487d-b61e-70f6867aa5f1
+
+	measure 'Previous Net Revenue' = VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Net Revenue],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: 8b2b1b60-9138-4afb-9951-7830c9ed5ea1
+
+	measure 'Current Cost of Goods Sold' = VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Cost of Goods Sold],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: 8343aa04-adb5-4711-8b20-7ea37ba9a322
+
+	measure 'Previous Cost of Goods Sold' = VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Cost of Goods Sold],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: 35d10c57-c33e-4827-b0cd-ba95dd18c2db
+
+	measure 'Current Gross Profit' = VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Gross Profit],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: 4204e6eb-0ab9-414c-91cd-6f42077f6574
+
+	measure 'Previous Gross Profit' = VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Gross Profit],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: c1b61fab-9dee-4ad0-bc7f-7e34a484475e
+
+	measure 'Current Gross Margin %' = VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Gross Margin %],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: 0.00%;(0.00%);0.00%
+		displayFolder: Period comparison
+		lineageTag: 7b740aa6-d1fe-451f-a445-0656d9b5a302
+
+	measure 'Previous Gross Margin %' = VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Gross Margin %],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: 0.00%;(0.00%);0.00%
+		displayFolder: Period comparison
+		lineageTag: 96e4634d-d544-46b8-9c64-2e3f39aa6b80
+
+	measure 'Current Completed Orders' = VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Completed Orders],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: #,0
+		displayFolder: Period comparison
+		lineageTag: 59dd97b8-fa42-4b04-8308-4af24fe0c7ad
+
+	measure 'Previous Completed Orders' = VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Completed Orders],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: #,0
+		displayFolder: Period comparison
+		lineageTag: 2a86a43e-742c-49b2-9837-ec8038602eb1
+
+	measure 'Current Average Order Value' = VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Average Order Value],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: 5c51e2c7-50a0-4c7e-a871-14b5a6746955
+
+	measure 'Previous Average Order Value' = VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Average Order Value],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: a3e38fed-533e-4830-b7e4-5295caec72df
+
+	measure 'Current Active Customers' = VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Active Customers],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: #,0
+		displayFolder: Period comparison
+		lineageTag: 1bcdb9c8-592a-437f-8c92-966754668990
+
+	measure 'Previous Active Customers' = VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Active Customers],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: #,0
+		displayFolder: Period comparison
+		lineageTag: 92ce64a4-ff86-4793-9c36-073ec7495d31
+
+	measure 'Current Repeat Purchase Rate' = VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Repeat Purchase Rate],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: 0.0%
+		displayFolder: Period comparison
+		lineageTag: 997f6092-fc5d-4cfa-b0ae-381d49a93d22
+
+	measure 'Previous Repeat Purchase Rate' = VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Repeat Purchase Rate],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: 0.0%
+		displayFolder: Period comparison
+		lineageTag: 20877246-ef15-4bf2-adb1-76f9e5a417e8
+
+	measure 'Current Return Rate' = VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Return Rate],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: 0.0%
+		displayFolder: Period comparison
+		lineageTag: 3c89439c-78fb-4ef8-9c82-ee78d1f5dcaa
+
+	measure 'Previous Return Rate' = VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Return Rate],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: 0.0%
+		displayFolder: Period comparison
+		lineageTag: b2ad5461-14cd-4c70-b556-65b2c0bbd972
+
+	measure 'Current Units Sold' = VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Units Sold],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: #,0
+		displayFolder: Period comparison
+		lineageTag: fc514304-0b6f-4075-8ca1-609692de765f
+
+	measure 'Previous Units Sold' = VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Units Sold],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))
+		formatString: #,0
+		displayFolder: Period comparison
+		lineageTag: 2dec6c82-ae46-4330-8399-290cd394c9ad
+
+	measure 'Revenue Growth %' = IF(NOT ISBLANK([Previous Net Revenue]),DIVIDE([Current Net Revenue]-[Previous Net Revenue],[Previous Net Revenue]))
+		formatString: 0.0%;(0.0%);0.0%
+		displayFolder: Period comparison
+		lineageTag: d3fdfad2-6060-4433-b560-87f55f4e0b34
+
+	measure 'Period-over-Period Change' = IF(NOT ISBLANK([Previous Net Revenue]),[Current Net Revenue]-[Previous Net Revenue])
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: a9e2cfa9-2c7c-4303-bddd-0e2b89ef9450
+
+	measure 'Gross Profit Change' = IF(NOT ISBLANK([Previous Gross Profit]),[Current Gross Profit]-[Previous Gross Profit])
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Period comparison
+		lineageTag: d81678ad-ea63-4862-9db3-e4e22afcdaf0
+
+	measure 'Gross Margin Percentage-Point Change' = IF(NOT ISBLANK([Previous Gross Margin %]),100*([Current Gross Margin %]-[Previous Gross Margin %]))
+		formatString: 0.00" pp";(0.00)" pp"
+		displayFolder: Period comparison
+		lineageTag: e1e6bb00-0e79-401e-afa6-53e23c347be5
+
+	measure 'Regional Contribution' = DIVIDE([Current Net Revenue],CALCULATE([Current Net Revenue],ALLSELECTED(Regions)))
+		formatString: 0.0%
+		displayFolder: Contribution
+		lineageTag: e84113ca-5a06-44a6-ba14-90c092e3a761
+
+	measure 'Channel Contribution' = DIVIDE([Current Net Revenue],CALCULATE([Current Net Revenue],ALLSELECTED(Channels)))
+		formatString: 0.0%
+		displayFolder: Contribution
+		lineageTag: 40146108-95ae-4bf4-8c0d-121aed32277c
+
+	measure 'Product Contribution' = DIVIDE([Current Net Revenue],CALCULATE([Current Net Revenue],ALLSELECTED(Products)))
+		formatString: 0.0%
+		displayFolder: Contribution
+		lineageTag: 445e4b4c-ab7a-4547-970a-15ae9225e738
+
+	measure 'Discount Rate' = DIVIDE([Current Discounts],[Current Gross Sales])
+		formatString: 0.0%
+		displayFolder: Profitability drivers
+		lineageTag: d4556e85-522a-4b30-8e22-9eecbd5e167b
+
+	measure 'Refund Value Rate' = DIVIDE([Current Merchandise Refunds],[Current Gross Sales]-[Current Discounts])
+		formatString: 0.0%
+		displayFolder: Profitability drivers
+		lineageTag: 23dfe16d-1112-45bf-af95-f3cfd609302a
+
+	measure 'COGS to Revenue' = DIVIDE([Current Cost of Goods Sold],[Current Net Revenue])
+		formatString: 0.0%
+		displayFolder: Profitability drivers
+		lineageTag: 16f58d19-90e9-4777-971e-a8dc64eac57d
+
+	measure 'Bridge Amount' =
+			IF(NOT ISBLANK([Previous Gross Profit]),SWITCH(SELECTEDVALUE('Profit Bridge'[Sort]),
+			1,[Previous Gross Profit],2,[Current Gross Sales]-[Previous Gross Sales],
+			3,-([Current Discounts]-[Previous Discounts]),4,-([Current Merchandise Refunds]-[Previous Merchandise Refunds]),
+			5,-([Current Cost of Goods Sold]-[Previous Cost of Goods Sold]),6,[Current Gross Profit]))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Profitability drivers
+		lineageTag: ac4924b4-9d48-43bd-a738-33b432fa20d0
+
+	measure 'Bridge Cumulative Profit' =
+			VAR s=SELECTEDVALUE('Profit Bridge'[Sort]) RETURN
+			IF(NOT ISBLANK([Previous Gross Profit]),IF(s=6,[Current Gross Profit],
+			[Previous Gross Profit]+SUMX(FILTER(ALL('Profit Bridge'),'Profit Bridge'[Sort]>1 && 'Profit Bridge'[Sort]<=s && 'Profit Bridge'[Sort]<6),CALCULATE([Bridge Amount]))))
+		formatString: € #,0.00;(€ #,0.00);€ 0.00
+		displayFolder: Profitability drivers
+		lineageTag: 183f7692-4961-4c2e-a57e-d2a6b59490e7
+
+	measure 'Report Context' = "SYNTHETIC  •  EUR  •  " & SELECTEDVALUE('Model Info'[Source Mode]) & "  •  Order cohorts; returns through 15 Mar 2026"
+		displayFolder: Report narrative
+		lineageTag: eda55385-a25f-4767-8162-52a83f077df3
+
+	measure 'Executive Observation' =
+			IF(ISBLANK([Current Period]),"No completed sales match this selection.",
+			"Latest cohort: " & FORMAT([Current Period],"MMM yyyy") & ". Net revenue " & FORMAT([Current Net Revenue],"€ #,0.00") &
+			"; gross profit " & FORMAT([Current Gross Profit],"€ #,0.00") & "; margin " & FORMAT([Current Gross Margin %],"0.00%") &
+			IF(ISBLANK([Previous Net Revenue]),". No prior-month sales for this selection.",". Revenue change " & FORMAT([Revenue Growth %],"0.0%") & "; margin movement " & FORMAT([Gross Margin Percentage-Point Change],"0.00") & " pp."))
+		displayFolder: Report narrative
+		lineageTag: dd27e4d6-3c57-4c1e-a472-674875672b89
+
+	measure 'Verified Findings' =
+			IF(ISBLANK([Previous Gross Profit]),"Select a cohort with a populated prior month to investigate the accounting bridge.",
+			"VERIFIED ACCOUNTING MOVEMENT • Gross profit changed by " & FORMAT([Gross Profit Change],"€ #,0.00") &
+			". COGS changed by " & FORMAT([Current Cost of Goods Sold]-[Previous Cost of Goods Sold],"€ #,0.00") &
+			"; discounts by " & FORMAT([Current Discounts]-[Previous Discounts],"€ #,0.00") &
+			"; refunds by " & FORMAT([Current Merchandise Refunds]-[Previous Merchandise Refunds],"€ #,0.00") &
+			". These changes include volume and mix; they do not isolate causal effects." )
+		displayFolder: Report narrative
+		lineageTag: 5f752bac-1120-432b-8606-ef07ea8b4e20
+
+	measure 'Commercial Observation' =
+			IF(ISBLANK([Current Period]),"No completed customer activity for this selection.",
+			"CURRENT COHORT • " & FORMAT([Current Active Customers],"0") & " active customers; " & FORMAT([Current Completed Orders],"0") &
+			" orders; AOV " & FORMAT([Current Average Order Value],"€ #,0.00") & ". Repeat rate counts customers with at least two orders within this cohort; it is not retention or churn.")
+		displayFolder: Report narrative
+		lineageTag: b3beb42b-c275-4e05-9202-9723238612a5
+
+	column Anchor
+		dataType: int64
+		isHidden
+		lineageTag: bcd92e23-1423-4fe0-89d8-352a20ddfe29
+		summarizeBy: none
+		sourceColumn: Anchor
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Anchor=Int64.Type],{{1}})
+

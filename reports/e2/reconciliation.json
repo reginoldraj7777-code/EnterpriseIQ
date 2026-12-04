@@ -1,0 +1,102 @@
+{
+  "as_of_date": "2026-03-15",
+  "checks": {
+    "dbt_mart": true,
+    "e1_sqlite": true,
+    "postgresql_raw": true,
+    "row_counts": true,
+    "source_python": true
+  },
+  "executed_at_utc": "2026-11-07T19:18:00.619964+00:00",
+  "layers": {
+    "dbt_mart": [
+      {
+        "cogs_cents": 2368400,
+        "gross_margin_pct": "38.318901",
+        "gross_profit_cents": 1471350,
+        "gross_sales_cents": 3940000,
+        "net_revenue_cents": 3839750,
+        "period": "2026-01"
+      },
+      {
+        "cogs_cents": 4092000,
+        "gross_margin_pct": "2.513401",
+        "gross_profit_cents": 105500,
+        "gross_sales_cents": 5045000,
+        "net_revenue_cents": 4197500,
+        "period": "2026-02"
+      }
+    ],
+    "e1_sqlite": [
+      {
+        "cogs_cents": 2368400,
+        "gross_margin_pct": "38.318901",
+        "gross_profit_cents": 1471350,
+        "gross_sales_cents": 3940000,
+        "net_revenue_cents": 3839750,
+        "period": "2026-01"
+      },
+      {
+        "cogs_cents": 4092000,
+        "gross_margin_pct": "2.513401",
+        "gross_profit_cents": 105500,
+        "gross_sales_cents": 5045000,
+        "net_revenue_cents": 4197500,
+        "period": "2026-02"
+      }
+    ],
+    "postgresql_raw": [
+      {
+        "cogs_cents": 2368400,
+        "gross_margin_pct": "38.318901",
+        "gross_profit_cents": 1471350,
+        "gross_sales_cents": 3940000,
+        "net_revenue_cents": 3839750,
+        "period": "2026-01"
+      },
+      {
+        "cogs_cents": 4092000,
+        "gross_margin_pct": "2.513401",
+        "gross_profit_cents": 105500,
+        "gross_sales_cents": 5045000,
+        "net_revenue_cents": 4197500,
+        "period": "2026-02"
+      }
+    ],
+    "source_python": [
+      {
+        "cogs_cents": 2368400,
+        "gross_margin_pct": "38.318901",
+        "gross_profit_cents": 1471350,
+        "gross_sales_cents": 3940000,
+        "net_revenue_cents": 3839750,
+        "period": "2026-01"
+      },
+      {
+        "cogs_cents": 4092000,
+        "gross_margin_pct": "2.513401",
+        "gross_profit_cents": 105500,
+        "gross_sales_cents": 5045000,
+        "net_revenue_cents": 4197500,
+        "period": "2026-02"
+      }
+    ]
+  },
+  "load_id": "650f374f-2d48-498b-a4a6-0a41e3839a71",
+  "period_basis": "original order month, observed returns through cutoff",
+  "precision": "exact cents; gross margin rounded half up to 6 percentage decimals",
+  "row_counts": {
+    "channels": 3,
+    "customers": 60,
+    "order_items": 599,
+    "orders": 300,
+    "payments": 364,
+    "product_costs": 4,
+    "products": 2,
+    "promotions": 2,
+    "regions": 4,
+    "returns": 49
+  },
+  "status": "PASS",
+  "synthetic": true
+}

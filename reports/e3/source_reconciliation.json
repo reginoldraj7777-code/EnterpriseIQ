@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "synthetic": true,
+  "executed_at_utc": "2026-12-02T16:23:57.091967+00:00",
+  "scope": "Actual PostgreSQL vs verified E2 exports and independent source-side arithmetic; Power BI/DAX execution remains UNVERIFIED",
+  "row_counts": {
+    "fct_sales": 588,
+    "dim_customers": 60,
+    "dim_products": 2,
+    "dim_regions": 4,
+    "dim_channels": 3,
+    "dim_promotions": 2
+  },
+  "periods": {
+    "2026-01": {
+      "gross_sales_cents": 3940000,
+      "discounts_cents": 65750,
+      "refunds_cents": 34500,
+      "net_revenue_cents": 3839750,
+      "cogs_cents": 2368400,
+      "gross_profit_cents": 1471350,
+      "gross_margin_pct": "38.318901",
+      "completed_orders": 118,
+      "active_customers": 50,
+      "repeat_customers": 32,
+      "units_sold": 458,
+      "returned_units": 4
+    },
+    "2026-02": {
+      "gross_sales_cents": 5045000,
+      "discounts_cents": 584250,
+      "refunds_cents": 263250,
+      "net_revenue_cents": 4197500,
+      "cogs_cents": 4092000,
+      "gross_profit_cents": 105500,
+      "gross_margin_pct": "2.513401",
+      "completed_orders": 176,
+      "active_customers": 57,
+      "repeat_customers": 49,
+      "units_sold": 735,
+      "returned_units": 45
+    }
+  },
+  "bridge_cents": [
+    1471350,
+    1105000,
+    -518500,
+    -228750,
+    -1723600
+  ],
+  "ending_profit_cents": 105500,
+  "checks": [
+    "unique sales line grain",
+    "six exports equal actual PostgreSQL",
+    "dimension key uniqueness and fact relationships",
+    "five core KPIs equal E2",
+    "discount/refund/cost arithmetic",
+    "dimension rollups",
+    "profit bridge reconciles"
+  ],
+  "power_bi_measure_reconciliation": "UNVERIFIED \u2014 execute supplied DAX queries manually after Desktop refresh"
+}

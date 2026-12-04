@@ -1,0 +1,274 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "name": "e1",
+      "schema": "e2_raw",
+      "description": "Validated synthetic E1 snapshots; only the adapter may write.",
+      "tables": [
+        {
+          "name": "regions",
+          "description": "Validated E1 regions, grain region_id.",
+          "columns": [
+            {
+              "name": "region_id",
+              "tests": [
+                "unique",
+                "not_null"
+              ]
+            },
+            {
+              "name": "_load_id",
+              "tests": [
+                "not_null",
+                {
+                  "relationships": {
+                    "to": "source('e1', 'ingestion_runs')",
+                    "field": "load_id"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "channels",
+          "description": "Validated E1 channels, grain channel_id.",
+          "columns": [
+            {
+              "name": "channel_id",
+              "tests": [
+                "unique",
+                "not_null"
+              ]
+            },
+            {
+              "name": "_load_id",
+              "tests": [
+                "not_null",
+                {
+                  "relationships": {
+                    "to": "source('e1', 'ingestion_runs')",
+                    "field": "load_id"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "customers",
+          "description": "Validated E1 customers, grain customer_id.",
+          "columns": [
+            {
+              "name": "customer_id",
+              "tests": [
+                "unique",
+                "not_null"
+              ]
+            },
+            {
+              "name": "_load_id",
+              "tests": [
+                "not_null",
+                {
+                  "relationships": {
+                    "to": "source('e1', 'ingestion_runs')",
+                    "field": "load_id"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "products",
+          "description": "Validated E1 products, grain product_id.",
+          "columns": [
+            {
+              "name": "product_id",
+              "tests": [
+                "unique",
+                "not_null"
+              ]
+            },
+            {
+              "name": "_load_id",
+              "tests": [
+                "not_null",
+                {
+                  "relationships": {
+                    "to": "source('e1', 'ingestion_runs')",
+                    "field": "load_id"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "product_costs",
+          "description": "Validated E1 product_costs, grain cost_id.",
+          "columns": [
+            {
+              "name": "cost_id",
+              "tests": [
+                "unique",
+                "not_null"
+              ]
+            },
+            {
+              "name": "_load_id",
+              "tests": [
+                "not_null",
+                {
+                  "relationships": {
+                    "to": "source('e1', 'ingestion_runs')",
+                    "field": "load_id"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "promotions",
+          "description": "Validated E1 promotions, grain promotion_id.",
+          "columns": [
+            {
+              "name": "promotion_id",
+              "tests": [
+                "unique",
+                "not_null"
+              ]
+            },
+            {
+              "name": "_load_id",
+              "tests": [
+                "not_null",
+                {
+                  "relationships": {
+                    "to": "source('e1', 'ingestion_runs')",
+                    "field": "load_id"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "orders",
+          "description": "Validated E1 orders, grain order_id.",
+          "columns": [
+            {
+              "name": "order_id",
+              "tests": [
+                "unique",
+                "not_null"
+              ]
+            },
+            {
+              "name": "_load_id",
+              "tests": [
+                "not_null",
+                {
+                  "relationships": {
+                    "to": "source('e1', 'ingestion_runs')",
+                    "field": "load_id"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "order_items",
+          "description": "Validated E1 order_items, grain order_item_id.",
+          "columns": [
+            {
+              "name": "order_item_id",
+              "tests": [
+                "unique",
+                "not_null"
+              ]
+            },
+            {
+              "name": "_load_id",
+              "tests": [
+                "not_null",
+                {
+                  "relationships": {
+                    "to": "source('e1', 'ingestion_runs')",
+                    "field": "load_id"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "payments",
+          "description": "Validated E1 payments, grain payment_id.",
+          "columns": [
+            {
+              "name": "payment_id",
+              "tests": [
+                "unique",
+                "not_null"
+              ]
+            },
+            {
+              "name": "_load_id",
+              "tests": [
+                "not_null",
+                {
+                  "relationships": {
+                    "to": "source('e1', 'ingestion_runs')",
+                    "field": "load_id"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "returns",
+          "description": "Validated E1 returns, grain return_id.",
+          "columns": [
+            {
+              "name": "return_id",
+              "tests": [
+                "unique",
+                "not_null"
+              ]
+            },
+            {
+              "name": "_load_id",
+              "tests": [
+                "not_null",
+                {
+                  "relationships": {
+                    "to": "source('e1', 'ingestion_runs')",
+                    "field": "load_id"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ingestion_runs",
+          "columns": [
+            {
+              "name": "load_id",
+              "tests": [
+                "unique",
+                "not_null"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

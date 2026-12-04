@@ -1,0 +1,22 @@
+{
+  "status": "AUTOMATED CHECKS PASS; E3 DESKTOP ACCEPTANCE UNVERIFIED",
+  "executed_at_utc": "2026-12-02T22:07:37.444119+00:00",
+  "method": "Repository files, Python, Microsoft schemas and metadata-only TOM; no GUI control",
+  "native_tmdl_tables": 10,
+  "measures": 58,
+  "relationships": 6,
+  "pbir_files": 55,
+  "visuals": 49,
+  "regression_tests": {
+    "tests": 75,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3
+  },
+  "passed_tests": 72,
+  "backup_manifests_verified": 7,
+  "first_original_backup": "artifacts\\e3\\backups\\20261107T195723392705Z",
+  "source_side_reconciliation": "PASS; not a Power BI measure execution result",
+  "power_bi_open_refresh_dax_render_interaction": "UNVERIFIED \u2014 manual steps in powerbi/README.md",
+  "staged_files": []
+}

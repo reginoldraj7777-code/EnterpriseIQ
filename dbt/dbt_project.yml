@@ -1,0 +1,22 @@
+name: enterpriseiq
+version: '0.2.0'
+config-version: 2
+profile: enterpriseiq
+model-paths: [models]
+test-paths: [tests]
+macro-paths: [macros]
+clean-targets: [target, dbt_packages]
+models:
+  enterpriseiq:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+      +persist_docs:
+        relation: true
+        columns: true

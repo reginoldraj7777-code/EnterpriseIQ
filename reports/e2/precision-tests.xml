@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="2" time="0.245" timestamp="2026-11-07T20:15:13.466462+01:00"><testcase classname="tests.test_e2" name="test_reconciliation_never_truncates_fractional_or_nonfinite_cents[100.5]" time="0.003" /><testcase classname="tests.test_e2" name="test_reconciliation_never_truncates_fractional_or_nonfinite_cents[NaN]" time="0.001" /></testsuite></testsuites>

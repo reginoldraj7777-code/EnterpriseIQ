@@ -1,0 +1,22 @@
+// MANUAL: run in Power BI Desktop DAX query view after refreshing the model.
+// Values come from measures; no validation reference totals are hard-coded.
+EVALUATE
+FILTER(
+    SUMMARIZECOLUMNS(
+        'Date'[YearMonth],
+        "Gross Sales EUR", ROUND([Gross Sales], 2),
+        "Net Revenue EUR", ROUND([Net Revenue], 2),
+        "COGS EUR", ROUND([Cost of Goods Sold], 2),
+        "Gross Profit EUR", ROUND([Gross Profit], 2),
+        "Gross Margin percent", ROUND(100 * [Gross Margin %], 6),
+        "Completed Orders", [Completed Orders],
+        "Units Sold", [Units Sold],
+        "Returned Units", [Returned Units],
+        "Active Customers", [Active Customers],
+        "AOV EUR", [Average Order Value],
+        "Repeat Purchase Rate", [Repeat Purchase Rate],
+        "Unit Return Rate", [Return Rate]
+    ),
+    NOT ISBLANK([Gross Sales EUR])
+)
+ORDER BY 'Date'[YearMonth]

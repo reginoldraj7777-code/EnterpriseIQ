@@ -1,0 +1,63 @@
+{
+  "faults": [
+    {
+      "expected_test_failure": true,
+      "observed": [
+        {
+          "status": "fail",
+          "test": "test.enterpriseiq.payment_reconciliation",
+          "violations": 1
+        }
+      ],
+      "scenario": "payment_mismatch",
+      "status": "PASS"
+    },
+    {
+      "expected_test_failure": true,
+      "observed": [
+        {
+          "status": "fail",
+          "test": "test.enterpriseiq.kpi_drift",
+          "violations": 1
+        }
+      ],
+      "reconciliation_rejected": true,
+      "scenario": "one_cent_kpi_drift",
+      "status": "PASS"
+    },
+    {
+      "expected_test_failure": true,
+      "observed": [
+        {
+          "status": "fail",
+          "test": "test.enterpriseiq.unique_fct_sales_order_item_id.15f2d93195",
+          "violations": 1
+        }
+      ],
+      "scenario": "duplicate_fact",
+      "status": "PASS"
+    },
+    {
+      "reconciliation_rejected": true,
+      "scenario": "stale_mart_after_raw_refresh",
+      "status": "PASS"
+    }
+  ],
+  "first_business_sha256": "3e458b72e2e46ee8c67e346e90ac4d1f3736d14a7bf78aa6bc3e3f8ca97be3e1",
+  "postgres_row_counts": {
+    "channels": 3,
+    "customers": 60,
+    "order_items": 599,
+    "orders": 300,
+    "payments": 364,
+    "product_costs": 4,
+    "products": 2,
+    "promotions": 2,
+    "regions": 4,
+    "returns": 49
+  },
+  "reconciliation": "PASS",
+  "second_business_sha256": "3e458b72e2e46ee8c67e346e90ac4d1f3736d14a7bf78aa6bc3e3f8ca97be3e1",
+  "status": "PASS",
+  "synthetic": true
+}

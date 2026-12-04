@@ -1,0 +1,22 @@
+{
+  "backup": "artifacts/e3/backups/20261202T162055157394Z",
+  "backup_manifest_verified": true,
+  "backed_up_files": 89,
+  "byte_identical_files": 85,
+  "added_or_removed_project_files": [],
+  "changed_project_files": [
+    "EnterpriseIQ.SemanticModel/definition/tables/_Measures.tmdl",
+    "README.md",
+    "measure_catalog.json",
+    "validation/02_filter_and_empty_checks.dax"
+  ],
+  "report_definition_files_unchanged": 55,
+  "changed_dax_expressions": [
+    "Repeat Purchase Rate",
+    "Current Period"
+  ],
+  "all_other_measure_table_bytes_identical": true,
+  "identical_measure_names_formats_folders": 58,
+  "visual_projections_checked": 71,
+  "desktop_open_refresh_query_render_and_interactions": "UNVERIFIED"
+}

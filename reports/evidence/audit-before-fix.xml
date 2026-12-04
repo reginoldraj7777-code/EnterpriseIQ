@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.501" timestamp="2026-11-07T19:37:40.711823+01:00"><testcase classname="tests.test_audit_regressions" name="test_source_path_is_directory_produces_rejection_report" time="0.121"><failure message="PermissionError: [Errno 13] Permission denied: '[local path]">PermissionError: [Errno 13] Permission denied: '[local path]</failure></testcase></testsuite></testsuites>

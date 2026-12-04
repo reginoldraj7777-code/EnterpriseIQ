@@ -1,0 +1,3 @@
+# Desktop's native validation evidence fingerprints these bytes on Windows.
+*.tmdl text eol=crlf
+data/e5/*.csv text eol=lf

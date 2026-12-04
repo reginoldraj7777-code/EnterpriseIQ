@@ -1,0 +1,444 @@
+{
+  "status": "PASS",
+  "check": "Microsoft TOM TMDL deserialization and model metadata; DAX engine execution not performed",
+  "reserved_table_name_check": "PASS (case-insensitive)",
+  "assembly": "Microsoft.PowerBI.Tabular, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91",
+  "compatibility_level": 1606,
+  "tables": [
+    "Sales",
+    "Customers",
+    "Products",
+    "Regions",
+    "Channels",
+    "Promotions",
+    "Date",
+    "Profit Bridge",
+    "Model Info",
+    "_Measures"
+  ],
+  "measures": [
+    "Gross Sales",
+    "Discounts",
+    "Merchandise Refunds",
+    "Net Revenue",
+    "Cost of Goods Sold",
+    "Gross Profit",
+    "Gross Margin %",
+    "Completed Orders",
+    "Average Order Value",
+    "Units Sold",
+    "Returned Units",
+    "Active Customers",
+    "Return Rate",
+    "Repeat Purchase Rate",
+    "Current Period",
+    "Previous Period",
+    "Current Gross Sales",
+    "Previous Gross Sales",
+    "Current Discounts",
+    "Previous Discounts",
+    "Current Merchandise Refunds",
+    "Previous Merchandise Refunds",
+    "Current Net Revenue",
+    "Previous Net Revenue",
+    "Current Cost of Goods Sold",
+    "Previous Cost of Goods Sold",
+    "Current Gross Profit",
+    "Previous Gross Profit",
+    "Current Gross Margin %",
+    "Previous Gross Margin %",
+    "Current Completed Orders",
+    "Previous Completed Orders",
+    "Current Average Order Value",
+    "Previous Average Order Value",
+    "Current Active Customers",
+    "Previous Active Customers",
+    "Current Repeat Purchase Rate",
+    "Previous Repeat Purchase Rate",
+    "Current Return Rate",
+    "Previous Return Rate",
+    "Current Units Sold",
+    "Previous Units Sold",
+    "Revenue Growth %",
+    "Period-over-Period Change",
+    "Gross Profit Change",
+    "Gross Margin Percentage-Point Change",
+    "Regional Contribution",
+    "Channel Contribution",
+    "Product Contribution",
+    "Discount Rate",
+    "Refund Value Rate",
+    "COGS to Revenue",
+    "Bridge Amount",
+    "Bridge Cumulative Profit",
+    "Report Context",
+    "Executive Observation",
+    "Verified Findings",
+    "Commercial Observation"
+  ],
+  "measure_definitions": {
+    "Gross Sales": {
+      "dax": "DIVIDE(SUM(Sales[gross_sales_cents]),100)",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Financial"
+    },
+    "Discounts": {
+      "dax": "DIVIDE(SUM(Sales[discounts_cents]),100)",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Financial"
+    },
+    "Merchandise Refunds": {
+      "dax": "DIVIDE(SUM(Sales[refunds_cents]),100)",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Financial"
+    },
+    "Net Revenue": {
+      "dax": "DIVIDE(SUM(Sales[net_revenue_cents]),100)",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Financial"
+    },
+    "Cost of Goods Sold": {
+      "dax": "DIVIDE(SUM(Sales[cogs_cents]),100)",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Financial"
+    },
+    "Gross Profit": {
+      "dax": "DIVIDE(SUM(Sales[gross_profit_cents]),100)",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Financial"
+    },
+    "Gross Margin %": {
+      "dax": "DIVIDE([Gross Profit],[Net Revenue])",
+      "format": "0.00%;(0.00%);0.00%",
+      "folder": "Financial"
+    },
+    "Completed Orders": {
+      "dax": "DISTINCTCOUNT(Sales[order_id])",
+      "format": "#,0",
+      "folder": "Customers & units"
+    },
+    "Average Order Value": {
+      "dax": "DIVIDE([Net Revenue],[Completed Orders])",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Customers & units"
+    },
+    "Units Sold": {
+      "dax": "SUM(Sales[sold_quantity])",
+      "format": "#,0",
+      "folder": "Customers & units"
+    },
+    "Returned Units": {
+      "dax": "SUM(Sales[returned_quantity])",
+      "format": "#,0",
+      "folder": "Customers & units"
+    },
+    "Active Customers": {
+      "dax": "DISTINCTCOUNT(Sales[customer_id])",
+      "format": "#,0",
+      "folder": "Customers & units"
+    },
+    "Return Rate": {
+      "dax": "DIVIDE([Returned Units],[Units Sold])",
+      "format": "0.0%",
+      "folder": "Customers & units"
+    },
+    "Repeat Purchase Rate": {
+      "dax": "DIVIDE(COALESCE(COUNTROWS(FILTER(VALUES(Customers[customer_id]), CALCULATE([Completed Orders]) >= 2)), 0), [Active Customers])",
+      "format": "0.0%",
+      "folder": "Customers & units"
+    },
+    "Current Period": {
+      "dax": "VAR latestOrder = CALCULATE(MAX(Sales[ordered_on]), ALLSELECTED('Date'), ALLSELECTED(Customers), ALLSELECTED(Regions), ALLSELECTED(Channels), ALLSELECTED(Products), ALLSELECTED(Promotions)) RETURN IF(NOT ISBLANK(latestOrder), DATE(YEAR(latestOrder), MONTH(latestOrder), 1))",
+      "format": "MMM yyyy",
+      "folder": "Period comparison"
+    },
+    "Previous Period": {
+      "dax": "IF(NOT ISBLANK([Current Period]),EDATE([Current Period],-1))",
+      "format": "MMM yyyy",
+      "folder": "Period comparison"
+    },
+    "Current Gross Sales": {
+      "dax": "VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Gross Sales],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Previous Gross Sales": {
+      "dax": "VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Gross Sales],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Current Discounts": {
+      "dax": "VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Discounts],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Previous Discounts": {
+      "dax": "VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Discounts],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Current Merchandise Refunds": {
+      "dax": "VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Merchandise Refunds],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Previous Merchandise Refunds": {
+      "dax": "VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Merchandise Refunds],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Current Net Revenue": {
+      "dax": "VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Net Revenue],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Previous Net Revenue": {
+      "dax": "VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Net Revenue],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Current Cost of Goods Sold": {
+      "dax": "VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Cost of Goods Sold],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Previous Cost of Goods Sold": {
+      "dax": "VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Cost of Goods Sold],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Current Gross Profit": {
+      "dax": "VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Gross Profit],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Previous Gross Profit": {
+      "dax": "VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Gross Profit],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Current Gross Margin %": {
+      "dax": "VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Gross Margin %],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "0.00%;(0.00%);0.00%",
+      "folder": "Period comparison"
+    },
+    "Previous Gross Margin %": {
+      "dax": "VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Gross Margin %],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "0.00%;(0.00%);0.00%",
+      "folder": "Period comparison"
+    },
+    "Current Completed Orders": {
+      "dax": "VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Completed Orders],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "#,0",
+      "folder": "Period comparison"
+    },
+    "Previous Completed Orders": {
+      "dax": "VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Completed Orders],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "#,0",
+      "folder": "Period comparison"
+    },
+    "Current Average Order Value": {
+      "dax": "VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Average Order Value],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Previous Average Order Value": {
+      "dax": "VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Average Order Value],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Current Active Customers": {
+      "dax": "VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Active Customers],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "#,0",
+      "folder": "Period comparison"
+    },
+    "Previous Active Customers": {
+      "dax": "VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Active Customers],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "#,0",
+      "folder": "Period comparison"
+    },
+    "Current Repeat Purchase Rate": {
+      "dax": "VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Repeat Purchase Rate],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "0.0%",
+      "folder": "Period comparison"
+    },
+    "Previous Repeat Purchase Rate": {
+      "dax": "VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Repeat Purchase Rate],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "0.0%",
+      "folder": "Period comparison"
+    },
+    "Current Return Rate": {
+      "dax": "VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Return Rate],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "0.0%",
+      "folder": "Period comparison"
+    },
+    "Previous Return Rate": {
+      "dax": "VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Return Rate],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "0.0%",
+      "folder": "Period comparison"
+    },
+    "Current Units Sold": {
+      "dax": "VAR p=[Current Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Units Sold],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "#,0",
+      "folder": "Period comparison"
+    },
+    "Previous Units Sold": {
+      "dax": "VAR p=[Previous Period] RETURN IF(NOT ISBLANK(p),CALCULATE([Units Sold],FILTER(ALL('Date'),'Date'[Date]>=p && 'Date'[Date]<=EOMONTH(p,0))))",
+      "format": "#,0",
+      "folder": "Period comparison"
+    },
+    "Revenue Growth %": {
+      "dax": "IF(NOT ISBLANK([Previous Net Revenue]),DIVIDE([Current Net Revenue]-[Previous Net Revenue],[Previous Net Revenue]))",
+      "format": "0.0%;(0.0%);0.0%",
+      "folder": "Period comparison"
+    },
+    "Period-over-Period Change": {
+      "dax": "IF(NOT ISBLANK([Previous Net Revenue]),[Current Net Revenue]-[Previous Net Revenue])",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Gross Profit Change": {
+      "dax": "IF(NOT ISBLANK([Previous Gross Profit]),[Current Gross Profit]-[Previous Gross Profit])",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Period comparison"
+    },
+    "Gross Margin Percentage-Point Change": {
+      "dax": "IF(NOT ISBLANK([Previous Gross Margin %]),100*([Current Gross Margin %]-[Previous Gross Margin %]))",
+      "format": "0.00\" pp\";(0.00)\" pp\"",
+      "folder": "Period comparison"
+    },
+    "Regional Contribution": {
+      "dax": "DIVIDE([Current Net Revenue],CALCULATE([Current Net Revenue],ALLSELECTED(Regions)))",
+      "format": "0.0%",
+      "folder": "Contribution"
+    },
+    "Channel Contribution": {
+      "dax": "DIVIDE([Current Net Revenue],CALCULATE([Current Net Revenue],ALLSELECTED(Channels)))",
+      "format": "0.0%",
+      "folder": "Contribution"
+    },
+    "Product Contribution": {
+      "dax": "DIVIDE([Current Net Revenue],CALCULATE([Current Net Revenue],ALLSELECTED(Products)))",
+      "format": "0.0%",
+      "folder": "Contribution"
+    },
+    "Discount Rate": {
+      "dax": "DIVIDE([Current Discounts],[Current Gross Sales])",
+      "format": "0.0%",
+      "folder": "Profitability drivers"
+    },
+    "Refund Value Rate": {
+      "dax": "DIVIDE([Current Merchandise Refunds],[Current Gross Sales]-[Current Discounts])",
+      "format": "0.0%",
+      "folder": "Profitability drivers"
+    },
+    "COGS to Revenue": {
+      "dax": "DIVIDE([Current Cost of Goods Sold],[Current Net Revenue])",
+      "format": "0.0%",
+      "folder": "Profitability drivers"
+    },
+    "Bridge Amount": {
+      "dax": "IF(NOT ISBLANK([Previous Gross Profit]),SWITCH(SELECTEDVALUE('Profit Bridge'[Sort]),\n1,[Previous Gross Profit],2,[Current Gross Sales]-[Previous Gross Sales],\n3,-([Current Discounts]-[Previous Discounts]),4,-([Current Merchandise Refunds]-[Previous Merchandise Refunds]),\n5,-([Current Cost of Goods Sold]-[Previous Cost of Goods Sold]),6,[Current Gross Profit]))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Profitability drivers"
+    },
+    "Bridge Cumulative Profit": {
+      "dax": "VAR s=SELECTEDVALUE('Profit Bridge'[Sort]) RETURN\nIF(NOT ISBLANK([Previous Gross Profit]),IF(s=6,[Current Gross Profit],\n[Previous Gross Profit]+SUMX(FILTER(ALL('Profit Bridge'),'Profit Bridge'[Sort]>1 && 'Profit Bridge'[Sort]<=s && 'Profit Bridge'[Sort]<6),CALCULATE([Bridge Amount]))))",
+      "format": "€ #,0.00;(€ #,0.00);€ 0.00",
+      "folder": "Profitability drivers"
+    },
+    "Report Context": {
+      "dax": "\"SYNTHETIC  •  EUR  •  \" & SELECTEDVALUE('Model Info'[Source Mode]) & \"  •  Order cohorts; returns through 15 Mar 2026\"",
+      "format": "",
+      "folder": "Report narrative"
+    },
+    "Executive Observation": {
+      "dax": "IF(ISBLANK([Current Period]),\"No completed sales match this selection.\",\n\"Latest cohort: \" & FORMAT([Current Period],\"MMM yyyy\") & \". Net revenue \" & FORMAT([Current Net Revenue],\"€ #,0.00\") &\n\"; gross profit \" & FORMAT([Current Gross Profit],\"€ #,0.00\") & \"; margin \" & FORMAT([Current Gross Margin %],\"0.00%\") &\nIF(ISBLANK([Previous Net Revenue]),\". No prior-month sales for this selection.\",\". Revenue change \" & FORMAT([Revenue Growth %],\"0.0%\") & \"; margin movement \" & FORMAT([Gross Margin Percentage-Point Change],\"0.00\") & \" pp.\"))",
+      "format": "",
+      "folder": "Report narrative"
+    },
+    "Verified Findings": {
+      "dax": "IF(ISBLANK([Previous Gross Profit]),\"Select a cohort with a populated prior month to investigate the accounting bridge.\",\n\"VERIFIED ACCOUNTING MOVEMENT • Gross profit changed by \" & FORMAT([Gross Profit Change],\"€ #,0.00\") &\n\". COGS changed by \" & FORMAT([Current Cost of Goods Sold]-[Previous Cost of Goods Sold],\"€ #,0.00\") &\n\"; discounts by \" & FORMAT([Current Discounts]-[Previous Discounts],\"€ #,0.00\") &\n\"; refunds by \" & FORMAT([Current Merchandise Refunds]-[Previous Merchandise Refunds],\"€ #,0.00\") &\n\". These changes include volume and mix; they do not isolate causal effects.\" )",
+      "format": "",
+      "folder": "Report narrative"
+    },
+    "Commercial Observation": {
+      "dax": "IF(ISBLANK([Current Period]),\"No completed customer activity for this selection.\",\n\"CURRENT COHORT • \" & FORMAT([Current Active Customers],\"0\") & \" active customers; \" & FORMAT([Current Completed Orders],\"0\") &\n\" orders; AOV \" & FORMAT([Current Average Order Value],\"€ #,0.00\") & \". Repeat rate counts customers with at least two orders within this cohort; it is not retention or churn.\")",
+      "format": "",
+      "folder": "Report narrative"
+    }
+  },
+  "model_file_sha256": {
+    "database.tmdl": "822c914b643bca32bb20abd8a762df8204a1b9ef02acc2bc7348727f6699cb96",
+    "expressions.tmdl": "568c87357d4d0dbf477036cb84be99ba55c984c4355e23a5254509747e778617",
+    "model.tmdl": "16131cdefec9cde5676a781fc1806356e32ff6cdfbad45bad38bf5b0ef3d843c",
+    "relationships.tmdl": "8d0787e72d8a208db2585e3c7ea6a72f15733628c32a761b9a17fc4049eb0fd0",
+    "cultures/en-US.tmdl": "1109e38ebc2a662c6ac3926717b17f040c1ee6812d0a3de88d781cdfac626d19",
+    "tables/_Measures.tmdl": "46e4e44300a925f817cea4706ce1c51b3d24e9f52949656f73d141709ce5f9a2",
+    "tables/Channels.tmdl": "597ca2e92d7a428954b30dd7db622175370b3d322600ce11e55a32a9175e018a",
+    "tables/Customers.tmdl": "8af0fa2641b3b23678ebfa3f4297dcb41d4524fb2255549b5beff3be075e838e",
+    "tables/Date.tmdl": "e0f321256a3f3e95ea298c7bb78ee23955ec571901838605dabeb3573776daf1",
+    "tables/Model Info.tmdl": "a3b6094c9a0fce273c10fdb9e211aeabdb11ca821fe474a48efba3e07f2493fa",
+    "tables/Products.tmdl": "cd8be960e6e3cca98ca322b7519f115d16764c2ff3398071e7097cf5f657091e",
+    "tables/Profit Bridge.tmdl": "56fa2c64a8707e688d0990a80cab2069b4597f3e39695492499703d4d53b1952",
+    "tables/Promotions.tmdl": "4dd2e6655c77cad0fdd7c25bcc009a775de32a7647f5eb11198abf5de61a58a4",
+    "tables/Regions.tmdl": "dc8c25bd2723772260560d00fe74505d1993c8d0d73263add31cd415de15b9bc",
+    "tables/Sales.tmdl": "fc3ca293896aab63bca264000bdeb2058d0a7fcb7f756367387ffec3daf1521f"
+  },
+  "relationships": [
+    {
+      "name": "Sales_Customers",
+      "from": "Sales.customer_id",
+      "to": "Customers.customer_id",
+      "from_cardinality": "Many",
+      "to_cardinality": "One",
+      "filter": "OneDirection",
+      "active": true
+    },
+    {
+      "name": "Sales_Products",
+      "from": "Sales.product_id",
+      "to": "Products.product_id",
+      "from_cardinality": "Many",
+      "to_cardinality": "One",
+      "filter": "OneDirection",
+      "active": true
+    },
+    {
+      "name": "Sales_Regions",
+      "from": "Sales.region_id",
+      "to": "Regions.region_id",
+      "from_cardinality": "Many",
+      "to_cardinality": "One",
+      "filter": "OneDirection",
+      "active": true
+    },
+    {
+      "name": "Sales_Channels",
+      "from": "Sales.channel_id",
+      "to": "Channels.channel_id",
+      "from_cardinality": "Many",
+      "to_cardinality": "One",
+      "filter": "OneDirection",
+      "active": true
+    },
+    {
+      "name": "Sales_Promotions",
+      "from": "Sales.promotion_id",
+      "to": "Promotions.promotion_id",
+      "from_cardinality": "Many",
+      "to_cardinality": "One",
+      "filter": "OneDirection",
+      "active": true
+    },
+    {
+      "name": "Sales_Date",
+      "from": "Sales.ordered_on",
+      "to": "Date.Date",
+      "from_cardinality": "Many",
+      "to_cardinality": "One",
+      "filter": "OneDirection",
+      "active": true
+    }
+  ]
+}

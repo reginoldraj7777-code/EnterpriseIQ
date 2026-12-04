@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+annotation PBI_QueryOrder = ["Sales","Customers","Products","Regions","Channels","Promotions","Model Info","_Measures","ConnectionMode","PgServer","PgDatabase","ExportFolder"]
+
+ref table Sales
+ref table Customers
+ref table Products
+ref table Regions
+ref table Channels
+ref table Promotions
+ref table Date
+ref table 'Profit Bridge'
+ref table 'Model Info'
+ref table _Measures
+
+ref cultureInfo en-US
+

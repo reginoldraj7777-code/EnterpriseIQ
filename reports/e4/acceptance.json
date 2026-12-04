@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "synthetic": true,
+  "load_id": "650f374f-2d48-498b-a4a6-0a41e3839a71",
+  "as_of": "2026-03-15",
+  "periods": [
+    "2026-01",
+    "2026-02"
+  ],
+  "completed_lines": 588,
+  "checks": [
+    "E2 source financials for both months",
+    "E3 six-stage DAX bridge",
+    "North + Web revenue, profit and orders against Desktop DAX for both months",
+    "independent PostgreSQL scenario revenue and profit for both assumptions",
+    "reproduced released management report"
+  ],
+  "scenario_gross_profit_cents": [
+    288000,
+    274480
+  ],
+  "report_sha256_lf": "38464538364dd59f0216c8428210068ff21409964550d6846ff5e1523bc69c29"
+}

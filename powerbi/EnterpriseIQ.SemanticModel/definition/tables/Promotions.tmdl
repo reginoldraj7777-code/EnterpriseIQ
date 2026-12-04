@@ -1,0 +1,61 @@
+table Promotions
+	lineageTag: 2ebbd39a-ba0f-4eed-b82c-96786f34ac94
+
+	column promotion_id
+		dataType: string
+		lineageTag: 2e32eea2-598b-4e86-8c1f-e2153fd4448f
+		summarizeBy: none
+		sourceColumn: promotion_id
+
+	column promotion_name
+		dataType: string
+		lineageTag: f68505a8-fd68-400d-8617-a60df35457d0
+		summarizeBy: none
+		sourceColumn: promotion_name
+
+	column valid_from
+		dataType: string
+		lineageTag: 1b8a650a-6d17-4ac8-96bc-0e2b577e3e37
+		summarizeBy: none
+		sourceColumn: valid_from
+
+	column valid_to
+		dataType: string
+		lineageTag: 967ce163-58df-4f9b-ae86-80cdc956885f
+		summarizeBy: none
+		sourceColumn: valid_to
+
+	column discount_bps
+		dataType: int64
+		lineageTag: d8fd50d6-e90c-4f0a-b949-6d141d4ae23a
+		summarizeBy: none
+		sourceColumn: discount_bps
+
+	column source_load_id
+		dataType: string
+		isHidden
+		lineageTag: 16651fa6-1d4e-402f-b189-f40f0c8ff8d2
+		summarizeBy: none
+		sourceColumn: source_load_id
+
+	column source_row
+		dataType: int64
+		isHidden
+		lineageTag: 58b94044-2eff-4a22-aa85-f72ebe1d4936
+		summarizeBy: none
+		sourceColumn: source_row
+
+	partition Promotions = m
+		mode: import
+		source =
+				let
+				    Raw = if ConnectionMode = "PostgreSQL" then
+				        PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties=false, CommandTimeout=#duration(0,0,2,0)]){[Schema="e2_marts",Item="dim_promotions"]}[Data]
+				    else if ConnectionMode = "Verified CSV fallback" then
+				        Table.PromoteHeaders(Csv.Document(File.Contents(ExportFolder & "\SYNTHETIC_dim_promotions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true])
+				    else error "Choose PostgreSQL or Verified CSV fallback explicitly",
+				    Nullable = if Table.HasColumns(Raw, "promotion_id") then Table.ReplaceValue(Raw, "", null, Replacer.ReplaceValue, {"promotion_id"}) else Raw,
+				    Typed = Table.TransformColumnTypes(Nullable, {{"promotion_id", type text}, {"promotion_name", type text}, {"valid_from", type text}, {"valid_to", type text}, {"discount_bps", Int64.Type}, {"source_load_id", type text}, {"source_row", Int64.Type}}, "en-US")
+				in
+				    Typed
+

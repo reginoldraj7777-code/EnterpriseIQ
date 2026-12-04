@@ -1,0 +1,1384 @@
+{
+  "series": "TOTALNSA",
+  "units": "thousand vehicles",
+  "observations": 312,
+  "first_month": "2000-01-01",
+  "last_month": "2025-12-01",
+  "horizon_months": 1,
+  "model_selected_by_validation_mae": "seasonal_naive",
+  "metrics": {
+    "selection": {
+      "last_month": {
+        "mae": 165.8770166666667,
+        "rmse": 214.68589765348665,
+        "wape_pct": 11.245681383172277,
+        "bias": -0.3449166666666656
+      },
+      "seasonal_naive": {
+        "mae": 55.668183333333324,
+        "rmse": 72.56093721383426,
+        "wape_pct": 3.774040946279504,
+        "bias": -10.471849999999995
+      },
+      "seasonal_level": {
+        "mae": 67.58619321140227,
+        "rmse": 87.80707295291471,
+        "wape_pct": 4.582025949286832,
+        "bias": -24.69595109726188
+      }
+    },
+    "calibration": {
+      "last_month": {
+        "mae": 152.18516666666665,
+        "rmse": 207.46190439652608,
+        "wape_pct": 12.30602426606622,
+        "bias": 6.673000000000002
+      },
+      "seasonal_naive": {
+        "mae": 252.73155555555556,
+        "rmse": 322.2675727497261,
+        "wape_pct": 20.43642441368462,
+        "bias": 90.49527777777777
+      },
+      "seasonal_level": {
+        "mae": 144.9741859545861,
+        "rmse": 199.63384730156375,
+        "wape_pct": 11.722928649268269,
+        "bias": 49.60280040571237
+      }
+    },
+    "test": {
+      "last_month": {
+        "mae": 132.95452777777777,
+        "rmse": 171.55980870862174,
+        "wape_pct": 9.764455377701534,
+        "bias": -4.997416666666664
+      },
+      "seasonal_naive": {
+        "mae": 97.58650000000002,
+        "rmse": 117.77685044349289,
+        "wape_pct": 7.166954301163233,
+        "bias": -67.92122222222221
+      },
+      "seasonal_level": {
+        "mae": 83.81084577825435,
+        "rmse": 106.5097189324966,
+        "wape_pct": 6.15524177662472,
+        "bias": -69.63414668022466
+      }
+    }
+  },
+  "interval": {
+    "nominal_pct": 90,
+    "radius": 620.106,
+    "test_months": 36,
+    "covered": 36,
+    "review_flags": []
+  },
+  "next_from_archive": {
+    "origin": "2025-12-01",
+    "month": "2026-01-01",
+    "forecast": 1141.587,
+    "lower": 521.481,
+    "upper": 1761.693
+  },
+  "folds": [
+    {
+      "origin": "2014-12-01",
+      "month": "2015-01-01",
+      "phase": "selection",
+      "last_month": 1538.534,
+      "seasonal_naive": 1043.019,
+      "seasonal_level": 1067.6740942907934,
+      "actual": 1178.448
+    },
+    {
+      "origin": "2015-01-01",
+      "month": "2015-02-01",
+      "phase": "selection",
+      "last_month": 1178.448,
+      "seasonal_naive": 1221.37,
+      "seasonal_level": 1301.923870547686,
+      "actual": 1285.772
+    },
+    {
+      "origin": "2015-02-01",
+      "month": "2015-03-01",
+      "phase": "selection",
+      "last_month": 1285.772,
+      "seasonal_naive": 1562.748,
+      "seasonal_level": 1579.8037069378288,
+      "actual": 1580.393
+    },
+    {
+      "origin": "2015-03-01",
+      "month": "2015-04-01",
+      "phase": "selection",
+      "last_month": 1580.393,
+      "seasonal_naive": 1408.232,
+      "seasonal_level": 1372.8506696352083,
+      "actual": 1480.427
+    },
+    {
+      "origin": "2015-04-01",
+      "month": "2015-05-01",
+      "phase": "selection",
+      "last_month": 1480.427,
+      "seasonal_naive": 1644.367,
+      "seasonal_level": 1534.675644970578,
+      "actual": 1669.661
+    },
+    {
+      "origin": "2015-05-01",
+      "month": "2015-06-01",
+      "phase": "selection",
+      "last_month": 1669.661,
+      "seasonal_naive": 1451.814,
+      "seasonal_level": 1456.1572706436682,
+      "actual": 1519.734
+    },
+    {
+      "origin": "2015-06-01",
+      "month": "2015-07-01",
+      "phase": "selection",
+      "last_month": 1519.734,
+      "seasonal_naive": 1473.962,
+      "seasonal_level": 1411.7481156766473,
+      "actual": 1547.741
+    },
+    {
+      "origin": "2015-07-01",
+      "month": "2015-08-01",
+      "phase": "selection",
+      "last_month": 1547.741,
+      "seasonal_naive": 1607.315,
+      "seasonal_level": 1601.934348191764,
+      "actual": 1599.332
+    },
+    {
+      "origin": "2015-08-01",
+      "month": "2015-09-01",
+      "phase": "selection",
+      "last_month": 1599.332,
+      "seasonal_naive": 1272.036,
+      "seasonal_level": 1248.947652740012,
+      "actual": 1476.009
+    },
+    {
+      "origin": "2015-09-01",
+      "month": "2015-10-01",
+      "phase": "selection",
+      "last_month": 1476.009,
+      "seasonal_naive": 1312.329,
+      "seasonal_level": 1322.807046518743,
+      "actual": 1487.551
+    },
+    {
+      "origin": "2015-10-01",
+      "month": "2015-11-01",
+      "phase": "selection",
+      "last_month": 1487.551,
+      "seasonal_naive": 1324.117,
+      "seasonal_level": 1366.6558678651938,
+      "actual": 1359.864
+    },
+    {
+      "origin": "2015-11-01",
+      "month": "2015-12-01",
+      "phase": "selection",
+      "last_month": 1359.864,
+      "seasonal_naive": 1538.534,
+      "seasonal_level": 1601.828663874371,
+      "actual": 1672.392
+    },
+    {
+      "origin": "2015-12-01",
+      "month": "2016-01-01",
+      "phase": "selection",
+      "last_month": 1672.392,
+      "seasonal_naive": 1178.448,
+      "seasonal_level": 1204.4206571904276,
+      "actual": 1189.3
+    },
+    {
+      "origin": "2016-01-01",
+      "month": "2016-02-01",
+      "phase": "selection",
+      "last_month": 1189.3,
+      "seasonal_naive": 1285.772,
+      "seasonal_level": 1290.3692263554472,
+      "actual": 1375.0
+    },
+    {
+      "origin": "2016-02-01",
+      "month": "2016-03-01",
+      "phase": "selection",
+      "last_month": 1375.0,
+      "seasonal_naive": 1580.393,
+      "seasonal_level": 1662.8938189387275,
+      "actual": 1615.066
+    },
+    {
+      "origin": "2016-03-01",
+      "month": "2016-04-01",
+      "phase": "selection",
+      "last_month": 1615.066,
+      "seasonal_naive": 1480.427,
+      "seasonal_level": 1467.4384223504642,
+      "actual": 1525.166
+    },
+    {
+      "origin": "2016-04-01",
+      "month": "2016-05-01",
+      "phase": "selection",
+      "last_month": 1525.166,
+      "seasonal_naive": 1669.661,
+      "seasonal_level": 1643.1882905386365,
+      "actual": 1553.604
+    },
+    {
+      "origin": "2016-05-01",
+      "month": "2016-06-01",
+      "phase": "selection",
+      "last_month": 1553.604,
+      "seasonal_naive": 1519.734,
+      "seasonal_level": 1448.0520818273958,
+      "actual": 1549.801
+    },
+    {
+      "origin": "2016-06-01",
+      "month": "2016-07-01",
+      "phase": "selection",
+      "last_month": 1549.801,
+      "seasonal_naive": 1547.741,
+      "seasonal_level": 1464.3789863560962,
+      "actual": 1547.629
+    },
+    {
+      "origin": "2016-07-01",
+      "month": "2016-08-01",
+      "phase": "selection",
+      "last_month": 1547.629,
+      "seasonal_naive": 1599.332,
+      "seasonal_level": 1580.635017709248,
+      "actual": 1540.748
+    },
+    {
+      "origin": "2016-08-01",
+      "month": "2016-09-01",
+      "phase": "selection",
+      "last_month": 1540.748,
+      "seasonal_naive": 1476.009,
+      "seasonal_level": 1264.8624490776908,
+      "actual": 1463.25
+    },
+    {
+      "origin": "2016-09-01",
+      "month": "2016-10-01",
+      "phase": "selection",
+      "last_month": 1463.25,
+      "seasonal_naive": 1487.551,
+      "seasonal_level": 1305.4377905722404,
+      "actual": 1398.361
+    },
+    {
+      "origin": "2016-10-01",
+      "month": "2016-11-01",
+      "phase": "selection",
+      "last_month": 1398.361,
+      "seasonal_naive": 1359.864,
+      "seasonal_level": 1338.0517813979072,
+      "actual": 1400.755
+    },
+    {
+      "origin": "2016-11-01",
+      "month": "2016-12-01",
+      "phase": "selection",
+      "last_month": 1400.755,
+      "seasonal_naive": 1672.392,
+      "seasonal_level": 1546.979097129873,
+      "actual": 1719.627
+    },
+    {
+      "origin": "2016-12-01",
+      "month": "2017-01-01",
+      "phase": "selection",
+      "last_month": 1719.627,
+      "seasonal_naive": 1189.3,
+      "seasonal_level": 1190.465831737313,
+      "actual": 1165.212
+    },
+    {
+      "origin": "2017-01-01",
+      "month": "2017-02-01",
+      "phase": "selection",
+      "last_month": 1165.212,
+      "seasonal_naive": 1375.0,
+      "seasonal_level": 1291.8531302049296,
+      "actual": 1353.163
+    },
+    {
+      "origin": "2017-02-01",
+      "month": "2017-03-01",
+      "phase": "selection",
+      "last_month": 1353.163,
+      "seasonal_naive": 1615.066,
+      "seasonal_level": 1626.9464094172488,
+      "actual": 1583.986
+    },
+    {
+      "origin": "2017-03-01",
+      "month": "2017-04-01",
+      "phase": "selection",
+      "last_month": 1583.986,
+      "seasonal_naive": 1525.166,
+      "seasonal_level": 1458.887187226671,
+      "actual": 1450.982
+    },
+    {
+      "origin": "2017-04-01",
+      "month": "2017-05-01",
+      "phase": "selection",
+      "last_month": 1450.982,
+      "seasonal_naive": 1553.604,
+      "seasonal_level": 1623.0411699781373,
+      "actual": 1545.127
+    },
+    {
+      "origin": "2017-05-01",
+      "month": "2017-06-01",
+      "phase": "selection",
+      "last_month": 1545.127,
+      "seasonal_naive": 1549.801,
+      "seasonal_level": 1479.6321834666082,
+      "actual": 1503.708
+    },
+    {
+      "origin": "2017-06-01",
+      "month": "2017-07-01",
+      "phase": "selection",
+      "last_month": 1503.708,
+      "seasonal_naive": 1547.629,
+      "seasonal_level": 1499.3052562389184,
+      "actual": 1442.074
+    },
+    {
+      "origin": "2017-07-01",
+      "month": "2017-08-01",
+      "phase": "selection",
+      "last_month": 1442.074,
+      "seasonal_naive": 1540.748,
+      "seasonal_level": 1535.7202049827908,
+      "actual": 1513.174
+    },
+    {
+      "origin": "2017-08-01",
+      "month": "2017-09-01",
+      "phase": "selection",
+      "last_month": 1513.174,
+      "seasonal_naive": 1463.25,
+      "seasonal_level": 1418.1205367558814,
+      "actual": 1554.253
+    },
+    {
+      "origin": "2017-09-01",
+      "month": "2017-10-01",
+      "phase": "selection",
+      "last_month": 1554.253,
+      "seasonal_naive": 1398.361,
+      "seasonal_level": 1392.250839685043,
+      "actual": 1386.79
+    },
+    {
+      "origin": "2017-10-01",
+      "month": "2017-11-01",
+      "phase": "selection",
+      "last_month": 1386.79,
+      "seasonal_naive": 1400.755,
+      "seasonal_level": 1368.6662362946195,
+      "actual": 1425.669
+    },
+    {
+      "origin": "2017-11-01",
+      "month": "2017-12-01",
+      "phase": "selection",
+      "last_month": 1425.669,
+      "seasonal_naive": 1719.627,
+      "seasonal_level": 1702.4601919296213,
+      "actual": 1640.989
+    },
+    {
+      "origin": "2017-12-01",
+      "month": "2018-01-01",
+      "phase": "selection",
+      "last_month": 1640.989,
+      "seasonal_naive": 1165.212,
+      "seasonal_level": 1178.2151035149589,
+      "actual": 1182.612
+    },
+    {
+      "origin": "2018-01-01",
+      "month": "2018-02-01",
+      "phase": "selection",
+      "last_month": 1182.612,
+      "seasonal_naive": 1353.163,
+      "seasonal_level": 1371.7502845378401,
+      "actual": 1329.071
+    },
+    {
+      "origin": "2018-02-01",
+      "month": "2018-03-01",
+      "phase": "selection",
+      "last_month": 1329.071,
+      "seasonal_naive": 1583.986,
+      "seasonal_level": 1591.6372462503093,
+      "actual": 1688.494
+    },
+    {
+      "origin": "2018-03-01",
+      "month": "2018-04-01",
+      "phase": "selection",
+      "last_month": 1688.494,
+      "seasonal_naive": 1450.982,
+      "seasonal_level": 1486.1622794350774,
+      "actual": 1392.164
+    },
+    {
+      "origin": "2018-04-01",
+      "month": "2018-05-01",
+      "phase": "selection",
+      "last_month": 1392.164,
+      "seasonal_naive": 1545.127,
+      "seasonal_level": 1559.3846896049913,
+      "actual": 1627.509
+    },
+    {
+      "origin": "2018-05-01",
+      "month": "2018-06-01",
+      "phase": "selection",
+      "last_month": 1627.509,
+      "seasonal_naive": 1503.708,
+      "seasonal_level": 1541.676023671023,
+      "actual": 1587.643
+    },
+    {
+      "origin": "2018-06-01",
+      "month": "2018-07-01",
+      "phase": "selection",
+      "last_month": 1587.643,
+      "seasonal_naive": 1442.074,
+      "seasonal_level": 1550.8340763016538,
+      "actual": 1404.041
+    },
+    {
+      "origin": "2018-07-01",
+      "month": "2018-08-01",
+      "phase": "selection",
+      "last_month": 1404.041,
+      "seasonal_naive": 1513.174,
+      "seasonal_level": 1578.6182802739884,
+      "actual": 1528.37
+    },
+    {
+      "origin": "2018-08-01",
+      "month": "2018-09-01",
+      "phase": "selection",
+      "last_month": 1528.37,
+      "seasonal_naive": 1554.253,
+      "seasonal_level": 1478.1330840497133,
+      "actual": 1475.854
+    },
+    {
+      "origin": "2018-09-01",
+      "month": "2018-10-01",
+      "phase": "selection",
+      "last_month": 1475.854,
+      "seasonal_naive": 1386.79,
+      "seasonal_level": 1389.8772536944073,
+      "actual": 1406.915
+    },
+    {
+      "origin": "2018-10-01",
+      "month": "2018-11-01",
+      "phase": "selection",
+      "last_month": 1406.915,
+      "seasonal_naive": 1425.669,
+      "seasonal_level": 1411.2664766339471,
+      "actual": 1423.054
+    },
+    {
+      "origin": "2018-11-01",
+      "month": "2018-12-01",
+      "phase": "selection",
+      "last_month": 1423.054,
+      "seasonal_naive": 1640.989,
+      "seasonal_level": 1665.514817536817,
+      "actual": 1667.077
+    },
+    {
+      "origin": "2018-12-01",
+      "month": "2019-01-01",
+      "phase": "selection",
+      "last_month": 1667.077,
+      "seasonal_naive": 1182.612,
+      "seasonal_level": 1180.6680640951347,
+      "actual": 1172.004
+    },
+    {
+      "origin": "2019-01-01",
+      "month": "2019-02-01",
+      "phase": "selection",
+      "last_month": 1172.004,
+      "seasonal_naive": 1329.071,
+      "seasonal_level": 1362.3728060220242,
+      "actual": 1288.921
+    },
+    {
+      "origin": "2019-02-01",
+      "month": "2019-03-01",
+      "phase": "selection",
+      "last_month": 1288.921,
+      "seasonal_naive": 1688.494,
+      "seasonal_level": 1580.4974263988574,
+      "actual": 1643.423
+    },
+    {
+      "origin": "2019-03-01",
+      "month": "2019-04-01",
+      "phase": "selection",
+      "last_month": 1643.423,
+      "seasonal_naive": 1392.164,
+      "seasonal_level": 1433.8535964330474,
+      "actual": 1373.379
+    },
+    {
+      "origin": "2019-04-01",
+      "month": "2019-05-01",
+      "phase": "selection",
+      "last_month": 1373.379,
+      "seasonal_naive": 1627.509,
+      "seasonal_level": 1522.4447471850106,
+      "actual": 1628.757
+    },
+    {
+      "origin": "2019-05-01",
+      "month": "2019-06-01",
+      "phase": "selection",
+      "last_month": 1628.757,
+      "seasonal_naive": 1587.643,
+      "seasonal_level": 1537.889140138149,
+      "actual": 1555.493
+    },
+    {
+      "origin": "2019-06-01",
+      "month": "2019-07-01",
+      "phase": "selection",
+      "last_month": 1555.493,
+      "seasonal_naive": 1404.041,
+      "seasonal_level": 1430.4611245368046,
+      "actual": 1444.447
+    },
+    {
+      "origin": "2019-07-01",
+      "month": "2019-08-01",
+      "phase": "selection",
+      "last_month": 1444.447,
+      "seasonal_naive": 1528.37,
+      "seasonal_level": 1532.3718995648114,
+      "actual": 1685.949
+    },
+    {
+      "origin": "2019-08-01",
+      "month": "2019-09-01",
+      "phase": "selection",
+      "last_month": 1685.949,
+      "seasonal_naive": 1475.854,
+      "seasonal_level": 1531.5030029152108,
+      "actual": 1316.202
+    },
+    {
+      "origin": "2019-09-01",
+      "month": "2019-10-01",
+      "phase": "selection",
+      "last_month": 1316.202,
+      "seasonal_naive": 1406.915,
+      "seasonal_level": 1398.8087988810578,
+      "actual": 1381.028
+    },
+    {
+      "origin": "2019-10-01",
+      "month": "2019-11-01",
+      "phase": "selection",
+      "last_month": 1381.028,
+      "seasonal_naive": 1423.054,
+      "seasonal_level": 1419.397934932985,
+      "actual": 1439.322
+    },
+    {
+      "origin": "2019-11-01",
+      "month": "2019-12-01",
+      "phase": "selection",
+      "last_month": 1439.322,
+      "seasonal_naive": 1667.077,
+      "seasonal_level": 1615.557028302037,
+      "actual": 1559.229
+    },
+    {
+      "origin": "2019-12-01",
+      "month": "2020-01-01",
+      "phase": "calibration",
+      "last_month": 1559.229,
+      "seasonal_naive": 1172.004,
+      "seasonal_level": 1155.3058736469318,
+      "actual": 1168.457
+    },
+    {
+      "origin": "2020-01-01",
+      "month": "2020-02-01",
+      "phase": "calibration",
+      "last_month": 1168.457,
+      "seasonal_naive": 1288.921,
+      "seasonal_level": 1299.92586268946,
+      "actual": 1383.714
+    },
+    {
+      "origin": "2020-02-01",
+      "month": "2020-03-01",
+      "phase": "calibration",
+      "last_month": 1383.714,
+      "seasonal_naive": 1643.423,
+      "seasonal_level": 1637.350703731938,
+      "actual": 1023.317
+    },
+    {
+      "origin": "2020-03-01",
+      "month": "2020-04-01",
+      "phase": "calibration",
+      "last_month": 1023.317,
+      "seasonal_naive": 1373.379,
+      "seasonal_level": 1263.5800882518577,
+      "actual": 743.276
+    },
+    {
+      "origin": "2020-04-01",
+      "month": "2020-05-01",
+      "phase": "calibration",
+      "last_month": 743.276,
+      "seasonal_naive": 1628.757,
+      "seasonal_level": 1196.4042856409667,
+      "actual": 1142.705
+    },
+    {
+      "origin": "2020-05-01",
+      "month": "2020-06-01",
+      "phase": "calibration",
+      "last_month": 1142.705,
+      "seasonal_naive": 1555.493,
+      "seasonal_level": 989.3498438370997,
+      "actual": 1131.39
+    },
+    {
+      "origin": "2020-06-01",
+      "month": "2020-07-01",
+      "phase": "calibration",
+      "last_month": 1131.39,
+      "seasonal_naive": 1444.447,
+      "seasonal_level": 940.3142147413557,
+      "actual": 1268.455
+    },
+    {
+      "origin": "2020-07-01",
+      "month": "2020-08-01",
+      "phase": "calibration",
+      "last_month": 1268.455,
+      "seasonal_naive": 1685.949,
+      "seasonal_level": 1178.1710642130781,
+      "actual": 1354.397
+    },
+    {
+      "origin": "2020-08-01",
+      "month": "2020-09-01",
+      "phase": "calibration",
+      "last_month": 1354.397,
+      "seasonal_naive": 1316.202,
+      "seasonal_level": 1267.911273818511,
+      "actual": 1379.676
+    },
+    {
+      "origin": "2020-09-01",
+      "month": "2020-10-01",
+      "phase": "calibration",
+      "last_month": 1379.676,
+      "seasonal_naive": 1381.028,
+      "seasonal_level": 1250.7225156146721,
+      "actual": 1399.305
+    },
+    {
+      "origin": "2020-10-01",
+      "month": "2020-11-01",
+      "phase": "calibration",
+      "last_month": 1399.305,
+      "seasonal_naive": 1439.322,
+      "seasonal_level": 1325.490719710707,
+      "actual": 1235.258
+    },
+    {
+      "origin": "2020-11-01",
+      "month": "2020-12-01",
+      "phase": "calibration",
+      "last_month": 1235.258,
+      "seasonal_naive": 1559.229,
+      "seasonal_level": 1554.6006188119259,
+      "actual": 1651.406
+    },
+    {
+      "origin": "2020-12-01",
+      "month": "2021-01-01",
+      "phase": "calibration",
+      "last_month": 1651.406,
+      "seasonal_naive": 1168.457,
+      "seasonal_level": 1120.79300820147,
+      "actual": 1141.709
+    },
+    {
+      "origin": "2021-01-01",
+      "month": "2021-02-01",
+      "phase": "calibration",
+      "last_month": 1141.709,
+      "seasonal_naive": 1383.714,
+      "seasonal_level": 1241.9596563935797,
+      "actual": 1226.714
+    },
+    {
+      "origin": "2021-02-01",
+      "month": "2021-03-01",
+      "phase": "calibration",
+      "last_month": 1226.714,
+      "seasonal_naive": 1023.317,
+      "seasonal_level": 1566.1286188013448,
+      "actual": 1642.749
+    },
+    {
+      "origin": "2021-03-01",
+      "month": "2021-04-01",
+      "phase": "calibration",
+      "last_month": 1642.749,
+      "seasonal_naive": 743.276,
+      "seasonal_level": 1303.8396912948913,
+      "actual": 1557.152
+    },
+    {
+      "origin": "2021-04-01",
+      "month": "2021-05-01",
+      "phase": "calibration",
+      "last_month": 1557.152,
+      "seasonal_naive": 1142.705,
+      "seasonal_level": 1654.6473364583806,
+      "actual": 1608.628
+    },
+    {
+      "origin": "2021-05-01",
+      "month": "2021-06-01",
+      "phase": "calibration",
+      "last_month": 1608.628,
+      "seasonal_naive": 1131.39,
+      "seasonal_level": 1651.700276733203,
+      "actual": 1342.999
+    },
+    {
+      "origin": "2021-06-01",
+      "month": "2021-07-01",
+      "phase": "calibration",
+      "last_month": 1342.999,
+      "seasonal_naive": 1268.455,
+      "seasonal_level": 1440.66594421648,
+      "actual": 1316.697
+    },
+    {
+      "origin": "2021-07-01",
+      "month": "2021-08-01",
+      "phase": "calibration",
+      "last_month": 1316.697,
+      "seasonal_naive": 1354.397,
+      "seasonal_level": 1455.2870700291173,
+      "actual": 1128.965
+    },
+    {
+      "origin": "2021-08-01",
+      "month": "2021-09-01",
+      "phase": "calibration",
+      "last_month": 1128.965,
+      "seasonal_naive": 1379.676,
+      "seasonal_level": 1253.1866086682317,
+      "actual": 1052.965
+    },
+    {
+      "origin": "2021-09-01",
+      "month": "2021-10-01",
+      "phase": "calibration",
+      "last_month": 1052.965,
+      "seasonal_naive": 1399.305,
+      "seasonal_level": 1219.1312953060362,
+      "actual": 1089.348
+    },
+    {
+      "origin": "2021-10-01",
+      "month": "2021-11-01",
+      "phase": "calibration",
+      "last_month": 1089.348,
+      "seasonal_naive": 1235.258,
+      "seasonal_level": 1090.871812383836,
+      "actual": 1049.604
+    },
+    {
+      "origin": "2021-11-01",
+      "month": "2021-12-01",
+      "phase": "calibration",
+      "last_month": 1049.604,
+      "seasonal_naive": 1651.406,
+      "seasonal_level": 1420.2457764441388,
+      "actual": 1250.985
+    },
+    {
+      "origin": "2021-12-01",
+      "month": "2022-01-01",
+      "phase": "calibration",
+      "last_month": 1250.985,
+      "seasonal_naive": 1141.709,
+      "seasonal_level": 1002.2336572785333,
+      "actual": 1022.334
+    },
+    {
+      "origin": "2022-01-01",
+      "month": "2022-02-01",
+      "phase": "calibration",
+      "last_month": 1022.334,
+      "seasonal_naive": 1226.714,
+      "seasonal_level": 1125.088720954158,
+      "actual": 1077.808
+    },
+    {
+      "origin": "2022-02-01",
+      "month": "2022-03-01",
+      "phase": "calibration",
+      "last_month": 1077.808,
+      "seasonal_naive": 1642.749,
+      "seasonal_level": 1338.0106812476324,
+      "actual": 1299.226
+    },
+    {
+      "origin": "2022-03-01",
+      "month": "2022-04-01",
+      "phase": "calibration",
+      "last_month": 1299.226,
+      "seasonal_naive": 1557.152,
+      "seasonal_level": 1162.1080375729941,
+      "actual": 1271.888
+    },
+    {
+      "origin": "2022-04-01",
+      "month": "2022-05-01",
+      "phase": "calibration",
+      "last_month": 1271.888,
+      "seasonal_naive": 1608.628,
+      "seasonal_level": 1436.1880340093626,
+      "actual": 1145.623
+    },
+    {
+      "origin": "2022-05-01",
+      "month": "2022-06-01",
+      "phase": "calibration",
+      "last_month": 1145.623,
+      "seasonal_naive": 1342.999,
+      "seasonal_level": 1342.999,
+      "actual": 1184.437
+    },
+    {
+      "origin": "2022-06-01",
+      "month": "2022-07-01",
+      "phase": "calibration",
+      "last_month": 1184.437,
+      "seasonal_naive": 1316.697,
+      "seasonal_level": 1330.3641598645963,
+      "actual": 1164.691
+    },
+    {
+      "origin": "2022-07-01",
+      "month": "2022-08-01",
+      "phase": "calibration",
+      "last_month": 1164.691,
+      "seasonal_naive": 1128.965,
+      "seasonal_level": 1166.955180071939,
+      "actual": 1178.066
+    },
+    {
+      "origin": "2022-08-01",
+      "month": "2022-09-01",
+      "phase": "calibration",
+      "last_month": 1178.066,
+      "seasonal_naive": 1052.965,
+      "seasonal_level": 1168.0768187653318,
+      "actual": 1166.015
+    },
+    {
+      "origin": "2022-09-01",
+      "month": "2022-10-01",
+      "phase": "calibration",
+      "last_month": 1166.015,
+      "seasonal_naive": 1089.348,
+      "seasonal_level": 1192.9417286248429,
+      "actual": 1224.679
+    },
+    {
+      "origin": "2022-10-01",
+      "month": "2022-11-01",
+      "phase": "calibration",
+      "last_month": 1224.679,
+      "seasonal_naive": 1049.604,
+      "seasonal_level": 1083.9468709012235,
+      "actual": 1176.556
+    },
+    {
+      "origin": "2022-11-01",
+      "month": "2022-12-01",
+      "phase": "calibration",
+      "last_month": 1176.556,
+      "seasonal_naive": 1250.985,
+      "seasonal_level": 1479.3987656758181,
+      "actual": 1319.001
+    },
+    {
+      "origin": "2022-12-01",
+      "month": "2023-01-01",
+      "phase": "test",
+      "last_month": 1319.001,
+      "seasonal_naive": 1022.334,
+      "seasonal_level": 1054.4097847012513,
+      "actual": 1083.376,
+      "lower": 402.22799999999995,
+      "upper": 1642.44,
+      "flag": false
+    },
+    {
+      "origin": "2023-01-01",
+      "month": "2023-02-01",
+      "phase": "test",
+      "last_month": 1083.376,
+      "seasonal_naive": 1077.808,
+      "seasonal_level": 1146.6582653650892,
+      "actual": 1175.628,
+      "lower": 457.702,
+      "upper": 1697.914,
+      "flag": false
+    },
+    {
+      "origin": "2023-02-01",
+      "month": "2023-03-01",
+      "phase": "test",
+      "last_month": 1175.628,
+      "seasonal_naive": 1299.226,
+      "seasonal_level": 1299.226,
+      "actual": 1419.662,
+      "lower": 679.1200000000001,
+      "upper": 1919.332,
+      "flag": false
+    },
+    {
+      "origin": "2023-03-01",
+      "month": "2023-04-01",
+      "phase": "test",
+      "last_month": 1419.662,
+      "seasonal_naive": 1271.888,
+      "seasonal_level": 1277.5675289877354,
+      "actual": 1399.712,
+      "lower": 651.7819999999999,
+      "upper": 1891.994,
+      "flag": false
+    },
+    {
+      "origin": "2023-04-01",
+      "month": "2023-05-01",
+      "phase": "test",
+      "last_month": 1399.712,
+      "seasonal_naive": 1145.623,
+      "seasonal_level": 1167.0603402763638,
+      "actual": 1409.601,
+      "lower": 525.517,
+      "upper": 1765.729,
+      "flag": false
+    },
+    {
+      "origin": "2023-05-01",
+      "month": "2023-06-01",
+      "phase": "test",
+      "last_month": 1409.601,
+      "seasonal_naive": 1184.437,
+      "seasonal_level": 1184.896618104623,
+      "actual": 1415.002,
+      "lower": 564.3309999999999,
+      "upper": 1804.543,
+      "flag": false
+    },
+    {
+      "origin": "2023-06-01",
+      "month": "2023-07-01",
+      "phase": "test",
+      "last_month": 1415.002,
+      "seasonal_naive": 1164.691,
+      "seasonal_level": 1202.193386872278,
+      "actual": 1339.904,
+      "lower": 544.585,
+      "upper": 1784.797,
+      "flag": false
+    },
+    {
+      "origin": "2023-07-01",
+      "month": "2023-08-01",
+      "phase": "test",
+      "last_month": 1339.904,
+      "seasonal_naive": 1178.066,
+      "seasonal_level": 1272.812236525108,
+      "actual": 1364.968,
+      "lower": 557.96,
+      "upper": 1798.172,
+      "flag": false
+    },
+    {
+      "origin": "2023-08-01",
+      "month": "2023-09-01",
+      "phase": "test",
+      "last_month": 1364.968,
+      "seasonal_naive": 1166.015,
+      "seasonal_level": 1229.7757183635124,
+      "actual": 1383.381,
+      "lower": 545.9090000000001,
+      "upper": 1786.121,
+      "flag": false
+    },
+    {
+      "origin": "2023-09-01",
+      "month": "2023-10-01",
+      "phase": "test",
+      "last_month": 1383.381,
+      "seasonal_naive": 1224.679,
+      "seasonal_level": 1269.2744184629184,
+      "actual": 1239.497,
+      "lower": 604.5730000000001,
+      "upper": 1844.785,
+      "flag": false
+    },
+    {
+      "origin": "2023-10-01",
+      "month": "2023-11-01",
+      "phase": "test",
+      "last_month": 1239.497,
+      "seasonal_naive": 1176.556,
+      "seasonal_level": 1212.9983877906386,
+      "actual": 1273.488,
+      "lower": 556.45,
+      "upper": 1796.662,
+      "flag": false
+    },
+    {
+      "origin": "2023-11-01",
+      "month": "2023-12-01",
+      "phase": "test",
+      "last_month": 1273.488,
+      "seasonal_naive": 1319.001,
+      "seasonal_level": 1426.5280946284481,
+      "actual": 1505.049,
+      "lower": 698.895,
+      "upper": 1939.107,
+      "flag": false
+    },
+    {
+      "origin": "2023-12-01",
+      "month": "2024-01-01",
+      "phase": "test",
+      "last_month": 1505.049,
+      "seasonal_naive": 1083.376,
+      "seasonal_level": 1155.603340282907,
+      "actual": 1106.813,
+      "lower": 463.27,
+      "upper": 1703.482,
+      "flag": false
+    },
+    {
+      "origin": "2024-01-01",
+      "month": "2024-02-01",
+      "phase": "test",
+      "last_month": 1106.813,
+      "seasonal_naive": 1175.628,
+      "seasonal_level": 1216.0344532189386,
+      "actual": 1265.044,
+      "lower": 555.5219999999999,
+      "upper": 1795.734,
+      "flag": false
+    },
+    {
+      "origin": "2024-02-01",
+      "month": "2024-03-01",
+      "phase": "test",
+      "last_month": 1265.044,
+      "seasonal_naive": 1419.662,
+      "seasonal_level": 1464.6254842863864,
+      "actual": 1471.038,
+      "lower": 799.556,
+      "upper": 2039.768,
+      "flag": false
+    },
+    {
+      "origin": "2024-03-01",
+      "month": "2024-04-01",
+      "phase": "test",
+      "last_month": 1471.038,
+      "seasonal_naive": 1399.712,
+      "seasonal_level": 1413.238161546989,
+      "actual": 1359.238,
+      "lower": 779.606,
+      "upper": 2019.818,
+      "flag": false
+    },
+    {
+      "origin": "2024-04-01",
+      "month": "2024-05-01",
+      "phase": "test",
+      "last_month": 1359.238,
+      "seasonal_naive": 1409.601,
+      "seasonal_level": 1391.3991156861043,
+      "actual": 1472.636,
+      "lower": 789.4950000000001,
+      "upper": 2029.707,
+      "flag": false
+    },
+    {
+      "origin": "2024-05-01",
+      "month": "2024-06-01",
+      "phase": "test",
+      "last_month": 1472.636,
+      "seasonal_naive": 1415.002,
+      "seasonal_level": 1372.115557347536,
+      "actual": 1348.41,
+      "lower": 794.896,
+      "upper": 2035.108,
+      "flag": false
+    },
+    {
+      "origin": "2024-06-01",
+      "month": "2024-07-01",
+      "phase": "test",
+      "last_month": 1348.41,
+      "seasonal_naive": 1339.904,
+      "seasonal_level": 1295.5342056071956,
+      "actual": 1328.935,
+      "lower": 719.798,
+      "upper": 1960.01,
+      "flag": false
+    },
+    {
+      "origin": "2024-07-01",
+      "month": "2024-08-01",
+      "phase": "test",
+      "last_month": 1328.935,
+      "seasonal_naive": 1364.968,
+      "seasonal_level": 1299.3438935927504,
+      "actual": 1457.159,
+      "lower": 744.8620000000001,
+      "upper": 1985.074,
+      "flag": false
+    },
+    {
+      "origin": "2024-08-01",
+      "month": "2024-09-01",
+      "phase": "test",
+      "last_month": 1457.159,
+      "seasonal_naive": 1383.381,
+      "seasonal_level": 1221.1532257392005,
+      "actual": 1213.436,
+      "lower": 763.2750000000001,
+      "upper": 2003.487,
+      "flag": false
+    },
+    {
+      "origin": "2024-09-01",
+      "month": "2024-10-01",
+      "phase": "test",
+      "last_month": 1213.436,
+      "seasonal_naive": 1239.497,
+      "seasonal_level": 1223.7371765828157,
+      "actual": 1368.031,
+      "lower": 619.3910000000001,
+      "upper": 1859.603,
+      "flag": false
+    },
+    {
+      "origin": "2024-10-01",
+      "month": "2024-11-01",
+      "phase": "test",
+      "last_month": 1368.031,
+      "seasonal_naive": 1273.488,
+      "seasonal_level": 1186.1579719468182,
+      "actual": 1403.806,
+      "lower": 653.3820000000001,
+      "upper": 1893.594,
+      "flag": false
+    },
+    {
+      "origin": "2024-11-01",
+      "month": "2024-12-01",
+      "phase": "test",
+      "last_month": 1403.806,
+      "seasonal_naive": 1505.049,
+      "seasonal_level": 1411.4161180643075,
+      "actual": 1538.926,
+      "lower": 884.943,
+      "upper": 2125.1549999999997,
+      "flag": false
+    },
+    {
+      "origin": "2024-12-01",
+      "month": "2025-01-01",
+      "phase": "test",
+      "last_month": 1538.926,
+      "seasonal_naive": 1106.813,
+      "seasonal_level": 1122.2080610855305,
+      "actual": 1141.587,
+      "lower": 486.7070000000001,
+      "upper": 1726.919,
+      "flag": false
+    },
+    {
+      "origin": "2025-01-01",
+      "month": "2025-02-01",
+      "phase": "test",
+      "last_month": 1141.587,
+      "seasonal_naive": 1265.044,
+      "seasonal_level": 1252.2582738188107,
+      "actual": 1246.616,
+      "lower": 644.9380000000001,
+      "upper": 1885.15,
+      "flag": false
+    },
+    {
+      "origin": "2025-02-01",
+      "month": "2025-03-01",
+      "phase": "test",
+      "last_month": 1246.616,
+      "seasonal_naive": 1471.038,
+      "seasonal_level": 1461.220323283406,
+      "actual": 1631.637,
+      "lower": 850.932,
+      "upper": 2091.1440000000002,
+      "flag": false
+    },
+    {
+      "origin": "2025-03-01",
+      "month": "2025-04-01",
+      "phase": "test",
+      "last_month": 1631.637,
+      "seasonal_naive": 1359.238,
+      "seasonal_level": 1417.1340790227273,
+      "actual": 1500.439,
+      "lower": 739.1320000000001,
+      "upper": 1979.344,
+      "flag": false
+    },
+    {
+      "origin": "2025-04-01",
+      "month": "2025-05-01",
+      "phase": "test",
+      "last_month": 1500.439,
+      "seasonal_naive": 1472.636,
+      "seasonal_level": 1437.9560275447438,
+      "actual": 1498.362,
+      "lower": 852.53,
+      "upper": 2092.742,
+      "flag": false
+    },
+    {
+      "origin": "2025-05-01",
+      "month": "2025-06-01",
+      "phase": "test",
+      "last_month": 1498.362,
+      "seasonal_naive": 1348.41,
+      "seasonal_level": 1355.1670189535662,
+      "actual": 1310.649,
+      "lower": 728.3040000000001,
+      "upper": 1968.516,
+      "flag": false
+    },
+    {
+      "origin": "2025-06-01",
+      "month": "2025-07-01",
+      "phase": "test",
+      "last_month": 1310.649,
+      "seasonal_naive": 1328.935,
+      "seasonal_level": 1297.2507737793508,
+      "actual": 1425.72,
+      "lower": 708.829,
+      "upper": 1949.041,
+      "flag": false
+    },
+    {
+      "origin": "2025-07-01",
+      "month": "2025-08-01",
+      "phase": "test",
+      "last_month": 1425.72,
+      "seasonal_naive": 1457.159,
+      "seasonal_level": 1377.615930516524,
+      "actual": 1500.357,
+      "lower": 837.0530000000001,
+      "upper": 2077.2650000000003,
+      "flag": false
+    },
+    {
+      "origin": "2025-08-01",
+      "month": "2025-09-01",
+      "phase": "test",
+      "last_month": 1500.357,
+      "seasonal_naive": 1213.436,
+      "seasonal_level": 1237.0947886168192,
+      "actual": 1299.164,
+      "lower": 593.3299999999999,
+      "upper": 1833.542,
+      "flag": false
+    },
+    {
+      "origin": "2025-09-01",
+      "month": "2025-10-01",
+      "phase": "test",
+      "last_month": 1299.164,
+      "seasonal_naive": 1368.031,
+      "seasonal_level": 1314.6173712979119,
+      "actual": 1316.87,
+      "lower": 747.925,
+      "upper": 1988.137,
+      "flag": false
+    },
+    {
+      "origin": "2025-10-01",
+      "month": "2025-11-01",
+      "phase": "test",
+      "last_month": 1316.87,
+      "seasonal_naive": 1403.806,
+      "seasonal_level": 1321.4895271019761,
+      "actual": 1305.179,
+      "lower": 783.7,
+      "upper": 2023.912,
+      "flag": false
+    },
+    {
+      "origin": "2025-11-01",
+      "month": "2025-12-01",
+      "phase": "test",
+      "last_month": 1305.179,
+      "seasonal_naive": 1538.926,
+      "seasonal_level": 1523.6270605106306,
+      "actual": 1498.908,
+      "lower": 918.8199999999999,
+      "upper": 2159.032,
+      "flag": false
+    }
+  ],
+  "snapshot_sha256_lf": "5fd2318d2c51d8eb1627e6385029a62863f9eb4375f639a24f413aaa151535b9"
+}

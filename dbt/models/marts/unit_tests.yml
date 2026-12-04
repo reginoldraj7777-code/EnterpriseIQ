@@ -1,0 +1,37 @@
+version: 2
+unit_tests:
+  - name: monthly_uses_ratio_of_totals_and_distinct_orders
+    model: monthly_commercial_performance
+    given:
+      - input: ref('fct_sales')
+        rows:
+          - {period: '2026-01', order_id: O1, sold_quantity: 1, returned_quantity: 0, gross_sales_cents: 10000, discounts_cents: 1000, refunds_cents: 0, net_revenue_cents: 9000, cogs_cents: 6000, gross_profit_cents: 3000}
+          - {period: '2026-01', order_id: O1, sold_quantity: 1, returned_quantity: 1, gross_sales_cents: 10000, discounts_cents: 0, refunds_cents: 10000, net_revenue_cents: 0, cogs_cents: 0, gross_profit_cents: 0}
+    expect:
+      format: sql
+      rows: |
+        select '2026-01'::text as period, 1::bigint as order_count,
+               2::numeric as sold_quantity, 1::numeric as returned_quantity,
+               20000::numeric as gross_sales_cents, 1000::numeric as discounts_cents,
+               10000::numeric as refunds_cents,
+               9000::numeric as net_revenue_cents, 6000::numeric as cogs_cents,
+               3000::numeric as gross_profit_cents, 33.333333::numeric as gross_margin_pct,
+               9000.000000::numeric as average_order_value_cents,
+               50.000000::numeric as unit_return_rate_pct
+  - name: monthly_zero_revenue_retains_loss_and_undefined_margin
+    model: monthly_commercial_performance
+    given:
+      - input: ref('fct_sales')
+        rows:
+          - {period: '2026-01', order_id: O1, sold_quantity: 1, returned_quantity: 1, gross_sales_cents: 10000, discounts_cents: 0, refunds_cents: 10000, net_revenue_cents: 0, cogs_cents: 6000, gross_profit_cents: -6000}
+    expect:
+      format: sql
+      rows: |
+        select '2026-01'::text as period, 1::bigint as order_count,
+               1::numeric as sold_quantity, 1::numeric as returned_quantity,
+               10000::numeric as gross_sales_cents, 0::numeric as discounts_cents,
+               10000::numeric as refunds_cents,
+               0::numeric as net_revenue_cents, 6000::numeric as cogs_cents,
+               -6000::numeric as gross_profit_cents, null::numeric as gross_margin_pct,
+               0.000000::numeric as average_order_value_cents,
+               100.000000::numeric as unit_return_rate_pct

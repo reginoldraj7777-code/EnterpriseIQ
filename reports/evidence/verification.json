@@ -1,0 +1,216 @@
+{
+  "checks": {
+    "data_quality.json": true,
+    "gross_margin_declines": true,
+    "kpis.json": true,
+    "kpis.md": true,
+    "revenue_increases": true,
+    "run_manifest.json": true,
+    "source_hashes": true
+  },
+  "dirty_scenarios": [
+    {
+      "expected": "duplicate",
+      "name": "duplicate_order",
+      "observed_codes": [
+        "duplicate"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "missing",
+      "name": "missing_customer_key",
+      "observed_codes": [
+        "missing"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "foreign_key",
+      "name": "broken_product_relation",
+      "observed_codes": [
+        "foreign_key"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "type_or_value",
+      "name": "negative_quantity",
+      "observed_codes": [
+        "type_or_value"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "type_or_value",
+      "name": "zero_quantity",
+      "observed_codes": [
+        "type_or_value"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "type_or_value",
+      "name": "fractional_quantity",
+      "observed_codes": [
+        "type_or_value"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "type_or_value",
+      "name": "nonfinite_price",
+      "observed_codes": [
+        "type_or_value"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "type_or_value",
+      "name": "negative_cost",
+      "observed_codes": [
+        "type_or_value"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "type_or_value",
+      "name": "impossible_order_date",
+      "observed_codes": [
+        "type_or_value"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "type_or_value",
+      "name": "future_order_date",
+      "observed_codes": [
+        "type_or_value"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "type_or_value",
+      "name": "unsupported_currency",
+      "observed_codes": [
+        "type_or_value"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "discount",
+      "name": "discount_above_price",
+      "observed_codes": [
+        "discount",
+        "promotion_amount"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "cost_match",
+      "name": "wrong_cost_product",
+      "observed_codes": [
+        "cost_match",
+        "overlapping_cost"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "overlapping_cost",
+      "name": "overlapping_costs",
+      "observed_codes": [
+        "overlapping_cost"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "date_sequence",
+      "name": "reversed_validity",
+      "observed_codes": [
+        "date_sequence",
+        "promotion_date"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "discount",
+      "name": "promotion_above_100_percent",
+      "observed_codes": [
+        "discount",
+        "promotion_amount"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "payment_reconciliation",
+      "name": "payment_under_capture",
+      "observed_codes": [
+        "payment_reconciliation"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "date_sequence",
+      "name": "payment_before_order",
+      "observed_codes": [
+        "date_sequence"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "tax_reconciliation",
+      "name": "wrong_order_tax",
+      "observed_codes": [
+        "tax_reconciliation"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "return_quantity",
+      "name": "excess_return_quantity",
+      "observed_codes": [
+        "refund_reconciliation",
+        "return_quantity"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "refund_reconciliation",
+      "name": "wrong_refund",
+      "observed_codes": [
+        "refund_reconciliation"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "date_sequence",
+      "name": "refund_before_return",
+      "observed_codes": [
+        "date_sequence"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "type_or_value",
+      "name": "invalid_restock_flag",
+      "observed_codes": [
+        "type_or_value"
+      ],
+      "pass": true
+    },
+    {
+      "expected": "date_sequence",
+      "name": "customer_created_after_order",
+      "observed_codes": [
+        "date_sequence"
+      ],
+      "pass": true
+    }
+  ],
+  "dirty_scenarios_passed": 24,
+  "dirty_scenarios_total": 24,
+  "executed_at_utc": "2026-11-07T18:38:13.006341+00:00",
+  "python": "3.12.0",
+  "status": "PASS",
+  "synthetic": true
+}

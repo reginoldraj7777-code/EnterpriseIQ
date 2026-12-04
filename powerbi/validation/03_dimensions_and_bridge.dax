@@ -1,0 +1,34 @@
+EVALUATE
+FILTER(
+    SUMMARIZECOLUMNS('Date'[YearMonth], Regions[region_id],
+        "Revenue EUR", [Net Revenue], "Profit EUR", [Gross Profit],
+        "Margin", [Gross Margin %], "Orders", [Completed Orders]),
+    NOT ISBLANK([Revenue EUR])
+)
+ORDER BY 'Date'[YearMonth], Regions[region_id]
+
+EVALUATE
+FILTER(
+    SUMMARIZECOLUMNS('Date'[YearMonth], Channels[channel_id],
+        "Revenue EUR", [Net Revenue], "Profit EUR", [Gross Profit],
+        "Margin", [Gross Margin %], "Orders", [Completed Orders]),
+    NOT ISBLANK([Revenue EUR])
+)
+ORDER BY 'Date'[YearMonth], Channels[channel_id]
+
+EVALUATE
+FILTER(
+    SUMMARIZECOLUMNS('Date'[YearMonth], Products[product_id],
+        "Revenue EUR", [Net Revenue], "Profit EUR", [Gross Profit],
+        "Margin", [Gross Margin %], "Orders", [Completed Orders]),
+    NOT ISBLANK([Revenue EUR])
+)
+ORDER BY 'Date'[YearMonth], Products[product_id]
+
+EVALUATE
+CALCULATETABLE(
+    SUMMARIZECOLUMNS('Profit Bridge'[Sort], 'Profit Bridge'[Stage],
+        "Amount EUR", [Bridge Amount], "Cumulative Profit EUR", [Bridge Cumulative Profit]),
+    TREATAS({"2026-02"}, 'Date'[YearMonth])
+)
+ORDER BY 'Profit Bridge'[Sort]

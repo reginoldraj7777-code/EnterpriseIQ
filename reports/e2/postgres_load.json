@@ -1,0 +1,38 @@
+{
+  "config": {
+    "as_of_date": "2026-03-15",
+    "baseline_orders": 120,
+    "comparison_orders": 180,
+    "currency": "EUR",
+    "seed": 42,
+    "tax_bps": 1900
+  },
+  "load_id": "650f374f-2d48-498b-a4a6-0a41e3839a71",
+  "postgres_version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "row_counts": {
+    "channels": 3,
+    "customers": 60,
+    "order_items": 599,
+    "orders": 300,
+    "payments": 364,
+    "product_costs": 4,
+    "products": 2,
+    "promotions": 2,
+    "regions": 4,
+    "returns": 49
+  },
+  "source_sha256": {
+    "channels.csv": "7a860cb5ac5a846faca614078636252b90d88c031bff80fbab935e568e20ea6c",
+    "customers.csv": "ae599d9035ea6a51d62d77e02b55e157f9b69fe72fe037228ec8f035d00043f7",
+    "order_items.csv": "cf2b0ec1759ec9b8075aa393c754ff2e64365bf7aa88f206f3ae75a34bc40fcb",
+    "orders.csv": "d141595ce0dcc08c564984cbe5133df42690c6601ede263de7d3666e59425812",
+    "payments.csv": "34d60bacbe00e7f84b4638551e220628ff22ebebb5ccaf748a276e17b941aab9",
+    "product_costs.csv": "a37f605002736b6674a9def3787b251da89306e79070b3b79e9c7d47542b3c35",
+    "products.csv": "cb6b77ea8e94365ef125faf7f54a42019c9acf8aea5cc49f12450bfdc060d259",
+    "promotions.csv": "9cc1ef429135c7d31ac6d934a6f9c2d2c36598e3d7ed01d384c436584b9ccbb6",
+    "regions.csv": "c4e855894ad6fccf9a638d198e1bc184bfe6a8c10826d950c5bca3a74a4baabe",
+    "returns.csv": "9e7bb8199b4356e27737e6039975d79771eafd588b62051da0775f4b5017efae"
+  },
+  "status": "PASS",
+  "synthetic": true
+}

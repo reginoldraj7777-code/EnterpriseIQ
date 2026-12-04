@@ -1,0 +1,24 @@
+relationship Sales_Customers
+	fromColumn: Sales.customer_id
+	toColumn: Customers.customer_id
+
+relationship Sales_Products
+	fromColumn: Sales.product_id
+	toColumn: Products.product_id
+
+relationship Sales_Regions
+	fromColumn: Sales.region_id
+	toColumn: Regions.region_id
+
+relationship Sales_Channels
+	fromColumn: Sales.channel_id
+	toColumn: Channels.channel_id
+
+relationship Sales_Promotions
+	fromColumn: Sales.promotion_id
+	toColumn: Promotions.promotion_id
+
+relationship Sales_Date
+	fromColumn: Sales.ordered_on
+	toColumn: Date.Date
+

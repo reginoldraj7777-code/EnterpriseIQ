@@ -1,0 +1,1065 @@
+{
+  "dbt_version": "1.9.8",
+  "generated_at": "2026-11-07T19:17:22.110644Z",
+  "results": [
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_channels__load_id.a22821a44f",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_customers__load_id.fc58e833fb",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_channels_channel_id.6d5da942e3",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_customers_customer_id.0f7986d78d",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_ingestion_runs_load_id.1d479750ac",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_order_items_order_item_id.7982286079",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_order_items__load_id.eec6316f44",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_orders__load_id.9796625832",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_orders_order_id.dfcc1ec8f0",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_payments_payment_id.fb4be876a9",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_product_costs__load_id.90e32f98c9",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_payments__load_id.fc00b9d9bf",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_product_costs_cost_id.150b599e6d",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_products__load_id.f97de913c3",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_promotions__load_id.ccfa316c77",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_products_product_id.128f8e1688",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_promotions_promotion_id.10623d5c54",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_regions__load_id.69e90f4d80",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_regions_region_id.c56bbbf172",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_returns__load_id.d2eea79034",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_not_null_e1_returns_return_id.ef3a320779",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_relationships_e1_channels__load_id__load_id__source_e1_ingestion_runs_.ede019bcb2",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_relationships_e1_order_items__load_id__load_id__source_e1_ingestion_runs_.1fdac6ca75",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_relationships_e1_orders__load_id__load_id__source_e1_ingestion_runs_.b0d450f497",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_relationships_e1_customers__load_id__load_id__source_e1_ingestion_runs_.45637d8b55",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_relationships_e1_payments__load_id__load_id__source_e1_ingestion_runs_.46c458a678",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_relationships_e1_products__load_id__load_id__source_e1_ingestion_runs_.3f442e7716",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_relationships_e1_promotions__load_id__load_id__source_e1_ingestion_runs_.419c26bca7",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_relationships_e1_product_costs__load_id__load_id__source_e1_ingestion_runs_.9a03dd3744",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_relationships_e1_regions__load_id__load_id__source_e1_ingestion_runs_.6fc88a13de",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_relationships_e1_returns__load_id__load_id__source_e1_ingestion_runs_.ca17ab7052",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_unique_e1_customers_customer_id.906a98a4bf",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_unique_e1_channels_channel_id.8d87724a9c",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_unique_e1_order_items_order_item_id.b3abdcbd1e",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_unique_e1_ingestion_runs_load_id.d713b70a3d",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_unique_e1_orders_order_id.d87430a9a5",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_unique_e1_payments_payment_id.4a1a3ee724",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_unique_e1_products_product_id.027b79fdda",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_unique_e1_regions_region_id.252a626b40",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_unique_e1_product_costs_cost_id.bff4a468b2",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_unique_e1_promotions_promotion_id.e0c3398282",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_unique_e1_returns_return_id.18b4ebbc68",
+      "status": "pass"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.stg_order_items",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.stg_channels",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.stg_customers",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.stg_orders",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.stg_payments",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.stg_products",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.stg_product_costs",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.stg_regions",
+      "status": "success"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_order_items_cost_id.01a61bfd9c",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_order_items_order_id.2063801f96",
+      "status": "pass"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.stg_promotions",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.stg_returns",
+      "status": "success"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_order_items_order_item_id.26a7e2bc35",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_order_items_quantity.ae199f05a7",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_order_items_unit_discount_cents.1fdaea7865",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_order_items_product_id.5154a8a6f6",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_stg_order_items_order_item_id.90e333a108",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_order_items_unit_price_cents.95001bd5e3",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_channels_channel_id.c7138b0045",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_channels_channel_name.b1ee6f57db",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_stg_channels_channel_id.00f945f600",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.accepted_values_stg_customers_segment__consumer__business.2cb232ebfe",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_customers_created_on.7e151bb261",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_customers_customer_id.e2cfb1f9aa",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_customers_region_id.772939a750",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_customers_segment.54e04798f3",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_stg_customers_customer_id.c7614daada",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.accepted_values_stg_orders_currency__EUR.74a88649dc",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_orders_channel_id.c07859a3b1",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.accepted_values_stg_orders_status__completed__cancelled.0881a3f2d1",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_orders_currency.42f3ec9cf1",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_orders_customer_id.af79d5e4b5",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_orders_ordered_on.3c321c4751",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_orders_order_id.81cfe2fe64",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_orders_region_id.1af1414db2",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_orders_shipping_cents.a025139386",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_orders_status.2b01eecbd6",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_orders_tax_cents.7313f55d57",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_stg_orders_channel_id__channel_id__ref_stg_channels_.8b48cedd00",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_stg_order_items_order_id__order_id__ref_stg_orders_.dbe9930c54",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_stg_orders_customer_id__customer_id__ref_stg_customers_.430bf21500",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_stg_orders_order_id.e3b841c71a",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_payments_amount_cents.f29155186b",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_payments_order_id.601cf57649",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_payments_paid_on.664af079b9",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_payments_payment_id.c19cc50075",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.payment_reconciliation",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_stg_payments_order_id__order_id__ref_stg_orders_.8426a3f3d3",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_products_category.6007d8b2d1",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_products_list_price_cents.9d3c3bb70d",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_stg_payments_payment_id.3744510712",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_products_product_id.6373b0acf3",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_products_product_name.0b59e4b939",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_stg_products_product_id.7d950a1467",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_stg_order_items_product_id__product_id__ref_stg_products_.886a82c26c",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_product_costs_cost_id.b6359efc31",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_product_costs_unit_cost_cents.90b26550d5",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_product_costs_product_id.7658d12f56",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_product_costs_valid_from.6e1139e591",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_product_costs_valid_to.ab289d891a",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_stg_order_items_cost_id__cost_id__ref_stg_product_costs_.37275f514c",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_stg_product_costs_product_id__product_id__ref_stg_products_.2db46673ba",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_stg_product_costs_cost_id.93a030e7a7",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_regions_region_id.64a1f3e16f",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_regions_region_name.27196f9255",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_stg_customers_region_id__region_id__ref_stg_regions_.5ade3ad2fb",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_stg_regions_region_id.281c084c8b",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_stg_orders_region_id__region_id__ref_stg_regions_.b1fd588b9e",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_promotions_discount_bps.74dc63950f",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_promotions_promotion_id.5aebcacc6f",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_promotions_promotion_name.5dc439633c",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_promotions_valid_to.270b5cd714",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_promotions_valid_from.8566e629e5",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_stg_promotions_promotion_id.9a213e3ecb",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.accepted_values_stg_returns_restocked__0__1.f568ff4c02",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_stg_order_items_promotion_id__promotion_id__ref_stg_promotions_.9830dc9b09",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_returns_order_item_id.acd44e745b",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_returns_quantity.dff8cc8f0e",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_returns_refund_cents.72ae74eeeb",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_returns_refund_tax_cents.12ee5d2fba",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_returns_refunded_on.b242e82af2",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_returns_restocked.30b70c9dd5",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_returns_returned_on.3df517001c",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_stg_returns_return_id.8e8e7cd8be",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.refund_reconciliation",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_stg_returns_order_item_id__order_item_id__ref_stg_order_items_.28758568d1",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_stg_returns_return_id.c2232dee8a",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.source_target_counts",
+      "status": "pass"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.dim_channels",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.dim_products",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.fct_payments",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.dim_customers",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.dim_product_costs",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.dim_regions",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.dim_promotions",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.fct_returns",
+      "status": "success"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_dim_channels_channel_id.93e5e4b23b",
+      "status": "pass"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.int_returns_by_line",
+      "status": "success"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_dim_channels_channel_id.d14657a1ec",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_dim_products_product_id.c8aba288d1",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_dim_products_product_id.ef7b2a9985",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_fct_payments_payment_id.f8fe414166",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_fct_payments_payment_id.4572b82d46",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_dim_customers_customer_id.dd91cd1c8d",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_dim_customers_customer_id.15c9f1e2fd",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_dim_product_costs_cost_id.8d92facf54",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_dim_regions_region_id.fe12f6529a",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_dim_product_costs_cost_id.4552c6c743",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_dim_regions_region_id.3253a5571e",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_dim_promotions_promotion_id.ce6d727303",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_dim_promotions_promotion_id.fca2ce196c",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_fct_returns_return_id.f5e79b5df0",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_fct_returns_return_id.d461048e81",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_int_returns_by_line_order_item_id.9a3cda2fdd",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_int_returns_by_line_order_item_id.c2ecafae83",
+      "status": "pass"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.int_sales_lines",
+      "status": "success"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_int_sales_lines_order_item_id.4607e2f3aa",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_int_sales_lines_order_item_id.8ca8f96cf2",
+      "status": "pass"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.fct_sales",
+      "status": "success"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_fct_sales_order_item_id.899c0d09ca",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.fact_grain_and_lineage",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_fct_sales_order_item_id.15f2d93195",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.financial_amounts",
+      "status": "pass"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.fct_orders",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.channel_performance",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.customer_performance",
+      "status": "success"
+    },
+    {
+      "failures": 0,
+      "id": "unit_test.enterpriseiq.monthly_commercial_performance.monthly_zero_revenue_retains_loss_and_undefined_margin",
+      "status": "pass"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.product_performance",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.promotion_performance",
+      "status": "success"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.regional_performance",
+      "status": "success"
+    },
+    {
+      "failures": 0,
+      "id": "unit_test.enterpriseiq.monthly_commercial_performance.monthly_uses_ratio_of_totals_and_distinct_orders",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_fct_orders_order_id.4e687af8d0",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_fct_orders_order_id.523ddb6ce5",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_channel_performance_channel_id.2f31bdc756",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_channel_performance_cogs_cents.fdede20585",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_channel_performance_net_revenue_cents.90832a6554",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_channel_performance_period.9adefd2d27",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_channel_performance_channel_id__channel_id__ref_dim_channels_.9a252e8a5e",
+      "status": "pass"
+    },
+    {
+      "failures": null,
+      "id": "model.enterpriseiq.monthly_commercial_performance",
+      "status": "success"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_combination_channel_performance_period__channel_id.9c2eb2077f",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_customer_performance_cogs_cents.b2d7d62463",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_customer_performance_customer_id.816fa347de",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_customer_performance_net_revenue_cents.d796dacb0a",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_customer_performance_period.d3dd75cc63",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_customer_performance_customer_id__customer_id__ref_dim_customers_.543e2ebb2a",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_combination_customer_performance_period__customer_id.14bcf8ccea",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_product_performance_net_revenue_cents.b3fe9a3222",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_product_performance_cogs_cents.640aed6f0b",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_product_performance_period.cda2dff684",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_product_performance_product_id.0b75b2a7e6",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_combination_product_performance_period__product_id.54593cb952",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_product_performance_product_id__product_id__ref_dim_products_.cd7e474ebd",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_promotion_performance_net_revenue_cents.af13c90791",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_promotion_performance_cogs_cents.356408737c",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_promotion_performance_promotion_id__promotion_id__ref_dim_promotions_.a640954d57",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_combination_promotion_performance_period__promotion_id.3622169521",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_regional_performance_cogs_cents.89f913f9e1",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_promotion_performance_period.31b8c3f276",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_regional_performance_region_id.f3b7625c40",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_regional_performance_net_revenue_cents.bb5fddb03a",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_regional_performance_period.b6308c0d66",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.relationships_regional_performance_region_id__region_id__ref_dim_regions_.9a37f21013",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_combination_regional_performance_period__region_id.a845589efb",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.summary_rollups",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_monthly_commercial_performance_cogs_cents.8327d53623",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.kpi_drift",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_monthly_commercial_performance_period.5a0ad41c88",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.not_null_monthly_commercial_performance_net_revenue_cents.7b4aa4eb41",
+      "status": "pass"
+    },
+    {
+      "failures": 0,
+      "id": "test.enterpriseiq.unique_combination_monthly_commercial_performance_period.45b575387f",
+      "status": "pass"
+    }
+  ],
+  "status_counts": {
+    "pass": 183,
+    "success": 28
+  }
+}

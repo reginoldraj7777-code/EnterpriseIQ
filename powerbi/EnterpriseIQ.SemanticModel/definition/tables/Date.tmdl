@@ -1,0 +1,61 @@
+table Date
+	lineageTag: 857b21ce-21b4-4dfe-8bd3-3465f0acabab
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: c95774ed-5b9a-40b5-b877-675513ecec80
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		lineageTag: 29354a59-95d6-4fdb-93e2-84868f2da71e
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	column MonthNumber
+		dataType: int64
+		lineageTag: 1f944e88-2b16-4357-8320-844e17710daa
+		summarizeBy: none
+		sourceColumn: [MonthNumber]
+
+	column MonthName
+		dataType: string
+		lineageTag: 9886a1fc-dc01-4928-a1ff-24c9e8a7190f
+		summarizeBy: none
+		sourceColumn: [MonthName]
+		sortByColumn: MonthNumber
+
+	column YearMonth
+		dataType: string
+		lineageTag: c0b8e777-4fe9-4388-93f8-dc8e04e05b04
+		summarizeBy: none
+		sourceColumn: [YearMonth]
+		sortByColumn: MonthSort
+
+	column MonthStart
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 5d4fa3cb-3d84-4516-ad62-5b1ccc436dc4
+		summarizeBy: none
+		sourceColumn: [MonthStart]
+
+	column MonthSort
+		dataType: int64
+		lineageTag: d8eb905a-b1fc-4bb2-b749-5ea840191257
+		summarizeBy: none
+		sourceColumn: [MonthSort]
+
+	partition Date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(DATE(YEAR(MIN(Sales[ordered_on])),1,1), DATE(YEAR(MAX(Sales[ordered_on])),12,31)),
+				    "Year", YEAR([Date]), "MonthNumber", MONTH([Date]), "MonthName", FORMAT([Date],"MMM"),
+				    "YearMonth", FORMAT([Date],"yyyy-MM"), "MonthStart", DATE(YEAR([Date]),MONTH([Date]),1),
+				    "MonthSort", YEAR([Date])*100+MONTH([Date])
+				)
+

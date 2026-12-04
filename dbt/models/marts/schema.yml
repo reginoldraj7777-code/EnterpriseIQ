@@ -1,0 +1,423 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "name": "dim_regions",
+      "description": "Synthetic conformed dimension, grain region_id.",
+      "columns": [
+        {
+          "name": "region_id",
+          "tests": [
+            "unique",
+            "not_null"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dim_channels",
+      "description": "Synthetic conformed dimension, grain channel_id.",
+      "columns": [
+        {
+          "name": "channel_id",
+          "tests": [
+            "unique",
+            "not_null"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dim_customers",
+      "description": "Synthetic conformed dimension, grain customer_id.",
+      "columns": [
+        {
+          "name": "customer_id",
+          "tests": [
+            "unique",
+            "not_null"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dim_products",
+      "description": "Synthetic conformed dimension, grain product_id.",
+      "columns": [
+        {
+          "name": "product_id",
+          "tests": [
+            "unique",
+            "not_null"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dim_promotions",
+      "description": "Synthetic conformed dimension, grain promotion_id.",
+      "columns": [
+        {
+          "name": "promotion_id",
+          "tests": [
+            "unique",
+            "not_null"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dim_product_costs",
+      "description": "Synthetic conformed dimension, grain cost_id.",
+      "columns": [
+        {
+          "name": "cost_id",
+          "tests": [
+            "unique",
+            "not_null"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "int_returns_by_line",
+      "description": "Synthetic analytical model; exactly one row per order_item_id.",
+      "columns": [
+        {
+          "name": "order_item_id",
+          "tests": [
+            "unique",
+            "not_null"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "int_sales_lines",
+      "description": "Synthetic analytical model; exactly one row per order_item_id.",
+      "columns": [
+        {
+          "name": "order_item_id",
+          "tests": [
+            "unique",
+            "not_null"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fct_sales",
+      "description": "Synthetic analytical model; exactly one row per order_item_id.",
+      "columns": [
+        {
+          "name": "order_item_id",
+          "tests": [
+            "unique",
+            "not_null"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fct_orders",
+      "description": "Synthetic analytical model; exactly one row per order_id.",
+      "columns": [
+        {
+          "name": "order_id",
+          "tests": [
+            "unique",
+            "not_null"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fct_payments",
+      "description": "Synthetic analytical model; exactly one row per payment_id.",
+      "columns": [
+        {
+          "name": "payment_id",
+          "tests": [
+            "unique",
+            "not_null"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fct_returns",
+      "description": "Synthetic analytical model; exactly one row per return_id.",
+      "columns": [
+        {
+          "name": "return_id",
+          "tests": [
+            "unique",
+            "not_null"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "monthly_commercial_performance",
+      "description": "SYNTHETIC order cohorts; grain period. Cents; ratio of totals; NULL denominator yields NULL.",
+      "tests": [
+        {
+          "unique_combination": {
+            "columns": [
+              "period"
+            ]
+          }
+        }
+      ],
+      "columns": [
+        {
+          "name": "period",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "net_revenue_cents",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "cogs_cents",
+          "tests": [
+            "not_null"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "customer_performance",
+      "description": "SYNTHETIC order cohorts; grain period, customer_id. Cents; ratio of totals; NULL denominator yields NULL.",
+      "tests": [
+        {
+          "unique_combination": {
+            "columns": [
+              "period",
+              "customer_id"
+            ]
+          }
+        }
+      ],
+      "columns": [
+        {
+          "name": "period",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "net_revenue_cents",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "cogs_cents",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "customer_id",
+          "tests": [
+            "not_null",
+            {
+              "relationships": {
+                "to": "ref('dim_customers')",
+                "field": "customer_id"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "channel_performance",
+      "description": "SYNTHETIC order cohorts; grain period, channel_id. Cents; ratio of totals; NULL denominator yields NULL.",
+      "tests": [
+        {
+          "unique_combination": {
+            "columns": [
+              "period",
+              "channel_id"
+            ]
+          }
+        }
+      ],
+      "columns": [
+        {
+          "name": "period",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "net_revenue_cents",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "cogs_cents",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "channel_id",
+          "tests": [
+            "not_null",
+            {
+              "relationships": {
+                "to": "ref('dim_channels')",
+                "field": "channel_id"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "regional_performance",
+      "description": "SYNTHETIC order cohorts; grain period, region_id. Cents; ratio of totals; NULL denominator yields NULL.",
+      "tests": [
+        {
+          "unique_combination": {
+            "columns": [
+              "period",
+              "region_id"
+            ]
+          }
+        }
+      ],
+      "columns": [
+        {
+          "name": "period",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "net_revenue_cents",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "cogs_cents",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "region_id",
+          "tests": [
+            "not_null",
+            {
+              "relationships": {
+                "to": "ref('dim_regions')",
+                "field": "region_id"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "product_performance",
+      "description": "SYNTHETIC order cohorts; grain period, product_id. Cents; ratio of totals; NULL denominator yields NULL.",
+      "tests": [
+        {
+          "unique_combination": {
+            "columns": [
+              "period",
+              "product_id"
+            ]
+          }
+        }
+      ],
+      "columns": [
+        {
+          "name": "period",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "net_revenue_cents",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "cogs_cents",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "product_id",
+          "tests": [
+            "not_null",
+            {
+              "relationships": {
+                "to": "ref('dim_products')",
+                "field": "product_id"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "promotion_performance",
+      "description": "SYNTHETIC order cohorts; grain period, promotion_id. Cents; ratio of totals; NULL denominator yields NULL.",
+      "tests": [
+        {
+          "unique_combination": {
+            "columns": [
+              "period",
+              "promotion_id"
+            ]
+          }
+        }
+      ],
+      "columns": [
+        {
+          "name": "period",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "net_revenue_cents",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "cogs_cents",
+          "tests": [
+            "not_null"
+          ]
+        },
+        {
+          "name": "promotion_id",
+          "tests": [
+            {
+              "relationships": {
+                "to": "ref('dim_promotions')",
+                "field": "promotion_id"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

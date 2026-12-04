@@ -1,0 +1,45 @@
+{
+  "captured_at_utc": "2026-11-07T18:41:11.228079+00:00",
+  "dirty_scenarios_passed": 24,
+  "git": "git version 2.56.0.windows.4",
+  "implementation_sha256": {
+    "config/e1.toml": "58b9d958e92e14594959e5d7bae653cee098df6f4b0e4042791d1d413d5f141c",
+    "pyproject.toml": "c53446cf51bc4adb8ad719de0291b69649434dafb22afbcf084fff8313bd13f4",
+    "requirements-dev.txt": "aa273048165fef0d454e2ff44f2dac87c974992c75229bc340d6763e2a79a5ff",
+    "scripts/audit_e1.py": "633d0177d75bcdcb5f8a96520650f667010ed007f63e878f77f8f6d77c2a1c77",
+    "scripts/capture_evidence.py": "c255da21b252c29ca987f80515ea6393ec3b3f84cf3c24159c04217b44ebee82",
+    "scripts/verify_e1.py": "850bd1ae593729154b85f01dd603eb1af50ca4931e7ac99af5e6cfd04e9fa17d",
+    "src/enterpriseiq/__init__.py": "f00038976bbf420157644dfda28c827ae0bd0cd2597ce30d80f393f741685b08",
+    "src/enterpriseiq/__main__.py": "80de186885b195da53921e44439c85aa268bc5cb7dc838212833a2f0d3d3518e",
+    "src/enterpriseiq/cli.py": "31aabd6327dfef38791318eba16948f8d7895bc362f4ec1f9fc7fcad17b64677",
+    "src/enterpriseiq/contracts.py": "7802ea20e3c4db27e5cebfc5b301d7b73d01c02a635c1be507cefde35ae8842f",
+    "src/enterpriseiq/metrics.py": "d98e896e8cd1d3ccaaf96edcd5fbc85f5cd1b9251bd66d5a8eb15a0406e2700c",
+    "src/enterpriseiq/pipeline.py": "f11bf92152e6ab82854f93262e41df320b2b71d60bbce43988de6598edf84b11",
+    "src/enterpriseiq/sources.py": "c0eadaaeb1339bc085a425fdde49a4959305cae653db30aeebde8cba06c634fb",
+    "src/enterpriseiq/sql/kpis.sql": "fab83dd7d1724dd00b72a1ece45bbcb6c2fa93f0d22c07a3be689d3fcccbbff6",
+    "src/enterpriseiq/sql/schema.sql": "da2f545009acb74f4d37e1cfa368a46b675a2eebd472fdc7ce66d39444dc4221",
+    "src/enterpriseiq/validation.py": "f450437951a49d7e776280580d0637427638c2374cfbf3a84fb48b77c5e5f381",
+    "tests/conftest.py": "8e06de1b93eb30ab9d4e337d6283e40f7b6e97a92c93e8f9b8ea597aad351d26",
+    "tests/fixtures/corruptions.json": "2228b324d4388bea1ac2713cd3e5f9d6259efcf844e03c4554a12ec1691fe341",
+    "tests/test_audit_regressions.py": "c1f7d4238a1f3efc6d634f683183eb3abf3e145e53e83fd935df15e7e60ff86f",
+    "tests/test_pipeline.py": "682d8214576a69138e4657d3eb1dfc60e71198a44644257cc476601c779d291c"
+  },
+  "input_records": 1387,
+  "os": "Windows",
+  "pip_check": "No broken requirements found.",
+  "preserved_document_sha256": {
+    "docs/00_MASTER_CONTINUITY.md": "ab28727313349bab795c85ba426860fa515a829d79a52ea9739261abbbda7861",
+    "docs/01_ENTERPRISEIQ_BUILD_BRIEF.md": "06dbecaa2dd21b576da5fc079f7feff33f40082eff37350f1b4655ca44bd647b"
+  },
+  "pytest": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 52
+  },
+  "python": "3.12.0",
+  "source_tables": 10,
+  "sqlite": "3.42.0",
+  "status": "PASS",
+  "synthetic": true
+}

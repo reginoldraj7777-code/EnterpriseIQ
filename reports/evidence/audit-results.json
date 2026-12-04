@@ -1,0 +1,307 @@
+{
+  "status": "PASS",
+  "executed_at_utc": "2026-11-07T18:41:11.964747+00:00",
+  "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "table_counts": {
+    "channels": 3,
+    "customers": 60,
+    "order_items": 599,
+    "orders": 300,
+    "payments": 364,
+    "product_costs": 4,
+    "products": 2,
+    "promotions": 2,
+    "regions": 4,
+    "returns": 49
+  },
+  "total_records": 1387,
+  "independent_kpis": [
+    {
+      "period": "2026-01",
+      "gross_sales_cents": 3940000,
+      "discounts_cents": 65750,
+      "refunds_cents": 34500,
+      "net_revenue_cents": 3839750,
+      "cogs_cents": 2368400,
+      "gross_profit_cents": 1471350,
+      "gross_margin_pct": "38.318901"
+    },
+    {
+      "period": "2026-02",
+      "gross_sales_cents": 5045000,
+      "discounts_cents": 584250,
+      "refunds_cents": 263250,
+      "net_revenue_cents": 4197500,
+      "cogs_cents": 4092000,
+      "gross_profit_cents": 105500,
+      "gross_margin_pct": "2.513401"
+    }
+  ],
+  "source_database_rows_equal": true,
+  "byte_identical_outputs": {
+    "data_quality.json": true,
+    "data_quality.md": true,
+    "enterpriseiq.sqlite": true,
+    "kpis.json": true,
+    "kpis.md": true,
+    "run_manifest.json": true,
+    "source/channels.csv": true,
+    "source/customers.csv": true,
+    "source/manifest.json": true,
+    "source/orders.csv": true,
+    "source/order_items.csv": true,
+    "source/payments.csv": true,
+    "source/products.csv": true,
+    "source/product_costs.csv": true,
+    "source/promotions.csv": true,
+    "source/regions.csv": true,
+    "source/returns.csv": true
+  },
+  "staged_files": [],
+  "secret_pattern_findings": [],
+  "ignored_paths_checked": [
+    ".venv/",
+    "artifacts/",
+    ".env",
+    ".env.local",
+    "example.sqlite",
+    "src/enterpriseiq/__pycache__/x.pyc"
+  ],
+  "file_inventory": [
+    {
+      "path": ".gitignore",
+      "bytes": 124,
+      "sha256": "efb04de8264fe7f44cc17fce2f4778cb9378a2d0914572db4779e34105c83685"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5899,
+      "sha256": "a7ac91ff41c6cf1d04748c26498e8d8c4e2853bd74d3d39f8d6410ddfd923cd2"
+    },
+    {
+      "path": "config/e1.toml",
+      "bytes": 194,
+      "sha256": "58b9d958e92e14594959e5d7bae653cee098df6f4b0e4042791d1d413d5f141c"
+    },
+    {
+      "path": "data/README.md",
+      "bytes": 2403,
+      "sha256": "1819c1ec614d2fb9330a7997eb2ac9530815c8a1df436977dcfa480b957bc438"
+    },
+    {
+      "path": "docs/00_MASTER_CONTINUITY.md",
+      "bytes": 15032,
+      "sha256": "ab28727313349bab795c85ba426860fa515a829d79a52ea9739261abbbda7861"
+    },
+    {
+      "path": "docs/01_ENTERPRISEIQ_BUILD_BRIEF.md",
+      "bytes": 11284,
+      "sha256": "06dbecaa2dd21b576da5fc079f7feff33f40082eff37350f1b4655ca44bd647b"
+    },
+    {
+      "path": "docs/02_BUSINESS_REQUIREMENTS.md",
+      "bytes": 4969,
+      "sha256": "812598752426f0abe6dbae61523d57aa65d7bad12713c7214e79ed9da502ffcb"
+    },
+    {
+      "path": "docs/03_ARCHITECTURE_AND_DATA_MODEL.md",
+      "bytes": 6393,
+      "sha256": "fed0879283c609914d51378e5d038245dd000e573d0fd66e347e744df056111d"
+    },
+    {
+      "path": "docs/04_DATA_DICTIONARY.md",
+      "bytes": 6803,
+      "sha256": "d9c2348b745df88a90d1436c9480baba11a7083392d4a22251455f2f729cc15c"
+    },
+    {
+      "path": "docs/05_EXECUTION_TRACKER_AND_HANDOFF.md",
+      "bytes": 11395,
+      "sha256": "d11b5a0c364d1c71c7c3a28beeffb7a639d07531724753959372c7081b51cdeb"
+    },
+    {
+      "path": "docs/06_KPI_DICTIONARY.md",
+      "bytes": 4764,
+      "sha256": "a29bb87646e48528ac556619613dd7c69c6ef53acc7673c9c7a88ed6084ed6e2"
+    },
+    {
+      "path": "docs/07_SCENARIO_AND_ASSUMPTIONS.md",
+      "bytes": 3966,
+      "sha256": "8b6fff84d74c67061b2279118b489b4af6bdbb5ff29a0c540cae901026ded740"
+    },
+    {
+      "path": "docs/08_TESTING.md",
+      "bytes": 3698,
+      "sha256": "f851ef82ffa9a4452dd4f334012f8844bd7abca1b632259760ed163044fb60c1"
+    },
+    {
+      "path": "docs/09_E1_COMPLETION_REPORT.md",
+      "bytes": 5424,
+      "sha256": "3a226becc26128422b7b9ad10b8c4df2ca8b9b7e7b266294333dc91625bbf8b6"
+    },
+    {
+      "path": "docs/10_E1_INDEPENDENT_AUDIT.md",
+      "bytes": 9032,
+      "sha256": "cc2f5c32ac1bbc87c7c6fd6379b7ce8a6eadb3de3c0644314441fd352cfff5dc"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 564,
+      "sha256": "c53446cf51bc4adb8ad719de0291b69649434dafb22afbcf084fff8313bd13f4"
+    },
+    {
+      "path": "reports/evidence/README.md",
+      "bytes": 2196,
+      "sha256": "8943de4a359ff58470dc5ac7f55cbbfcb7ec3e59c3b517dd954be2840ed17534"
+    },
+    {
+      "path": "reports/evidence/audit-before-fix.xml",
+      "bytes": 3074,
+      "sha256": "30b5d2e16652c5b06f2ad5606f636753184c27354e12dea942a65fdfc85230d6"
+    },
+    {
+      "path": "reports/evidence/audit-pytest.xml",
+      "bytes": 6154,
+      "sha256": "a346b045f2dcc8797e42c5877ded30c7fd9dbe20a4517ba89dedf6c0e1c9d93c"
+    },
+    {
+      "path": "reports/evidence/data_quality.json",
+      "bytes": 1598,
+      "sha256": "4aedf3d74859e47e07751b80eef3b7ae9d5edd0cdfa7b259b9b6fcbecff233d8"
+    },
+    {
+      "path": "reports/evidence/data_quality.md",
+      "bytes": 723,
+      "sha256": "b130b2f5eb8c85a0169c6f6741048f64e62c0d593e16244131b0962fff2f8f68"
+    },
+    {
+      "path": "reports/evidence/e1-original-pytest.xml",
+      "bytes": 6026,
+      "sha256": "476e3bac8ea136612190284e47005f93885a688123de6bc744e122ebe9a0ac37"
+    },
+    {
+      "path": "reports/evidence/execution_summary.json",
+      "bytes": 2767,
+      "sha256": "170fe3d2b9a13db81a52274ee14d7282a6ef01da7f0364f7ffe801d591c74b7e"
+    },
+    {
+      "path": "reports/evidence/first-commit-files.txt",
+      "bytes": 1422,
+      "sha256": "10a01062412badec53cdfee1fc7899df059c41ad20ced72cd786319c2d42f8fe"
+    },
+    {
+      "path": "reports/evidence/kpis.json",
+      "bytes": 926,
+      "sha256": "0299db9d8712944f5965b08e21acda794d5a611452e6b87b2ef0032712350bb8"
+    },
+    {
+      "path": "reports/evidence/kpis.md",
+      "bytes": 652,
+      "sha256": "96dfe5fb6c50a13ed636c68bd771717f9d7a19a476cdc3193dbccea41e2172ce"
+    },
+    {
+      "path": "reports/evidence/pytest.xml",
+      "bytes": 6154,
+      "sha256": "a346b045f2dcc8797e42c5877ded30c7fd9dbe20a4517ba89dedf6c0e1c9d93c"
+    },
+    {
+      "path": "reports/evidence/run_manifest.json",
+      "bytes": 1527,
+      "sha256": "959973e6ed33222ca99f4ea8fd51c5028c54cba6242c6d38396d31f2b6c0366e"
+    },
+    {
+      "path": "reports/evidence/verification.json",
+      "bytes": 4699,
+      "sha256": "e9b5480b8ccc141ada35ee1aaf2bc183d08289cb09ad3d86e003d380df4a34ed"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "bytes": 198,
+      "sha256": "aa273048165fef0d454e2ff44f2dac87c974992c75229bc340d6763e2a79a5ff"
+    },
+    {
+      "path": "scripts/audit_e1.py",
+      "bytes": 5352,
+      "sha256": "633d0177d75bcdcb5f8a96520650f667010ed007f63e878f77f8f6d77c2a1c77"
+    },
+    {
+      "path": "scripts/capture_evidence.py",
+      "bytes": 3213,
+      "sha256": "c255da21b252c29ca987f80515ea6393ec3b3f84cf3c24159c04217b44ebee82"
+    },
+    {
+      "path": "scripts/verify_e1.py",
+      "bytes": 3091,
+      "sha256": "850bd1ae593729154b85f01dd603eb1af50ca4931e7ac99af5e6cfd04e9fa17d"
+    },
+    {
+      "path": "src/enterpriseiq/__init__.py",
+      "bytes": 101,
+      "sha256": "f00038976bbf420157644dfda28c827ae0bd0cd2597ce30d80f393f741685b08"
+    },
+    {
+      "path": "src/enterpriseiq/__main__.py",
+      "bytes": 60,
+      "sha256": "80de186885b195da53921e44439c85aa268bc5cb7dc838212833a2f0d3d3518e"
+    },
+    {
+      "path": "src/enterpriseiq/cli.py",
+      "bytes": 1516,
+      "sha256": "31aabd6327dfef38791318eba16948f8d7895bc362f4ec1f9fc7fcad17b64677"
+    },
+    {
+      "path": "src/enterpriseiq/contracts.py",
+      "bytes": 3675,
+      "sha256": "7802ea20e3c4db27e5cebfc5b301d7b73d01c02a635c1be507cefde35ae8842f"
+    },
+    {
+      "path": "src/enterpriseiq/metrics.py",
+      "bytes": 2836,
+      "sha256": "d98e896e8cd1d3ccaaf96edcd5fbc85f5cd1b9251bd66d5a8eb15a0406e2700c"
+    },
+    {
+      "path": "src/enterpriseiq/pipeline.py",
+      "bytes": 4922,
+      "sha256": "f11bf92152e6ab82854f93262e41df320b2b71d60bbce43988de6598edf84b11"
+    },
+    {
+      "path": "src/enterpriseiq/sources.py",
+      "bytes": 6384,
+      "sha256": "c0eadaaeb1339bc085a425fdde49a4959305cae653db30aeebde8cba06c634fb"
+    },
+    {
+      "path": "src/enterpriseiq/sql/kpis.sql",
+      "bytes": 1515,
+      "sha256": "fab83dd7d1724dd00b72a1ece45bbcb6c2fa93f0d22c07a3be689d3fcccbbff6"
+    },
+    {
+      "path": "src/enterpriseiq/sql/schema.sql",
+      "bytes": 2786,
+      "sha256": "da2f545009acb74f4d37e1cfa368a46b675a2eebd472fdc7ce66d39444dc4221"
+    },
+    {
+      "path": "src/enterpriseiq/validation.py",
+      "bytes": 12451,
+      "sha256": "f450437951a49d7e776280580d0637427638c2374cfbf3a84fb48b77c5e5f381"
+    },
+    {
+      "path": "tests/conftest.py",
+      "bytes": 2506,
+      "sha256": "8e06de1b93eb30ab9d4e337d6283e40f7b6e97a92c93e8f9b8ea597aad351d26"
+    },
+    {
+      "path": "tests/fixtures/corruptions.json",
+      "bytes": 2916,
+      "sha256": "2228b324d4388bea1ac2713cd3e5f9d6259efcf844e03c4554a12ec1691fe341"
+    },
+    {
+      "path": "tests/test_audit_regressions.py",
+      "bytes": 780,
+      "sha256": "c1f7d4238a1f3efc6d634f683183eb3abf3e145e53e83fd935df15e7e60ff86f"
+    },
+    {
+      "path": "tests/test_pipeline.py",
+      "bytes": 7652,
+      "sha256": "682d8214576a69138e4657d3eb1dfc60e71198a44644257cc476601c779d291c"
+    }
+  ]
+}

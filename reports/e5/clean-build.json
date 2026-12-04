@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "database": "isolated disposable PostgreSQL 17",
+  "python": "3.12.0",
+  "platform": "Windows",
+  "regression": {
+    "tests": 95,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0
+  },
+  "dbt_results": {
+    "pass": 183,
+    "success": 28
+  },
+  "reconciliation": {
+    "dbt_mart": true,
+    "e1_sqlite": true,
+    "postgresql_raw": true,
+    "row_counts": true,
+    "source_python": true
+  },
+  "management_report": "matches E4 with the new load ID",
+  "forecast": "matches frozen benchmark",
+  "elapsed_seconds": {
+    "pytest": 27.5,
+    "warehouse": 84.703,
+    "management": 1.062,
+    "forecast": 0.328
+  }
+}

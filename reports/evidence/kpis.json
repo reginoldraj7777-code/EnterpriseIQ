@@ -1,0 +1,33 @@
+{
+  "as_of_date": "2026-03-15",
+  "currency": "EUR",
+  "period_basis": "order month, adjusted for all observed returns through as_of_date",
+  "periods": [
+    {
+      "cogs_cents": 2368400,
+      "discounts_cents": 65750,
+      "gross_margin_pct": "38.318901",
+      "gross_profit_cents": 1471350,
+      "gross_sales_cents": 3940000,
+      "net_revenue_cents": 3839750,
+      "period": "2026-01",
+      "refunds_cents": 34500,
+      "returned_quantity": 4,
+      "sold_quantity": 458
+    },
+    {
+      "cogs_cents": 4092000,
+      "discounts_cents": 584250,
+      "gross_margin_pct": "2.513401",
+      "gross_profit_cents": 105500,
+      "gross_sales_cents": 5045000,
+      "net_revenue_cents": 4197500,
+      "period": "2026-02",
+      "refunds_cents": 263250,
+      "returned_quantity": 45,
+      "sold_quantity": 735
+    }
+  ],
+  "source_sql_reconciliation": "PASS",
+  "synthetic": true
+}

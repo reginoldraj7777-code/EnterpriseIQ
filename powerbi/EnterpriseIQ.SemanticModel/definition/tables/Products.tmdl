@@ -1,0 +1,58 @@
+table Products
+	lineageTag: c24a9975-450b-41ff-8671-75885402be71
+
+	column product_id
+		dataType: string
+		lineageTag: 2e51fb7f-2169-43af-a94b-4ca1a55c52de
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_name
+		dataType: string
+		lineageTag: 19974850-909d-4961-838a-69a1f5ad9276
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column category
+		dataType: string
+		lineageTag: 5ab4fecc-792c-40ad-8c30-06046d886651
+		summarizeBy: none
+		sourceColumn: category
+
+	column list_price_cents
+		dataType: int64
+		isHidden
+		lineageTag: 11cc83cd-3bd5-4c30-a2f7-5d56c71ba832
+		summarizeBy: none
+		sourceColumn: list_price_cents
+
+	column source_load_id
+		dataType: string
+		isHidden
+		lineageTag: 733089ad-2535-449a-8e68-1544921ee420
+		summarizeBy: none
+		sourceColumn: source_load_id
+
+	column source_row
+		dataType: int64
+		isHidden
+		lineageTag: 8413b28c-0a2b-493f-8b58-1feea14e6f5a
+		summarizeBy: none
+		sourceColumn: source_row
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Raw = if ConnectionMode = "PostgreSQL" then
+				        PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties=false, CommandTimeout=#duration(0,0,2,0)]){[Schema="e2_marts",Item="dim_products"]}[Data]
+				    else if ConnectionMode = "Verified CSV fallback" then
+				        Table.PromoteHeaders(Csv.Document(File.Contents(ExportFolder & "\SYNTHETIC_dim_products.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true])
+				    else error "Choose PostgreSQL or Verified CSV fallback explicitly",
+				    Nullable = if Table.HasColumns(Raw, "promotion_id") then Table.ReplaceValue(Raw, "", null, Replacer.ReplaceValue, {"promotion_id"}) else Raw,
+				    Typed = Table.TransformColumnTypes(Nullable, {{"product_id", type text}, {"product_name", type text}, {"category", type text}, {"list_price_cents", Int64.Type}, {"source_load_id", type text}, {"source_row", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

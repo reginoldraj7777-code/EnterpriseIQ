@@ -1,0 +1,5 @@
+# E2 uses an isolated venv, keeping the original E1 runtime unchanged.
+-r requirements-dev.txt
+dbt-core==1.9.8
+dbt-postgres==1.9.1
+psycopg[binary]==3.2.6

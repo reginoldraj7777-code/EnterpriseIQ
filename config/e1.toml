@@ -1,0 +1,7 @@
+# All records are synthetic. Change the seed to create a different realization.
+seed = 42
+as_of_date = "2026-03-15"
+currency = "EUR"
+tax_bps = 1900
+baseline_orders = 120
+comparison_orders = 180

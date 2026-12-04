@@ -1,0 +1,71 @@
+README.md
+docs/05_EXECUTION_TRACKER_AND_HANDOFF.md
+docs/12_E3_POWERBI_IMPLEMENTATION_AND_VERIFICATION.md
+powerbi/EnterpriseIQ.Report/StaticResources/RegisteredResources/EnterpriseIQTheme.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/page.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_brand/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_channel/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_context/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_kpi_0/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_kpi_1/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_kpi_2/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_kpi_3/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_observation/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_period_note/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_product/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_region/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_revenue_trend/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_slicer_0/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_slicer_1/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_slicer_2/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/4c3c52847d7d700a3d55/visuals/e3_title/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/page.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_brand/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_channel_customer/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_context/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_customer_observation/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_customer_table/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_kpi_0/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_kpi_1/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_kpi_2/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_kpi_3/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_orders_trend/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_period_note/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_region_customer/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_slicer_0/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_slicer_1/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_slicer_2/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_customer_channel/visuals/e3_title/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/page.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_brand/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_bridge/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_context/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_costs/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_hypothesis/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_kpi_0/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_kpi_1/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_kpi_2/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_kpi_3/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_period_note/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_product_profit/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_segment_profit/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_slicer_0/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_slicer_1/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_slicer_2/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_title/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/e3_profitability/visuals/e3_verified_findings/visual.json
+powerbi/EnterpriseIQ.Report/definition/pages/pages.json
+powerbi/EnterpriseIQ.Report/definition/report.json
+powerbi/README.md
+reports/e3/README.md
+reports/e3/pbir_validation.json
+reports/e3/visual-regression.xml
+reports/e3/visual_acceptance.json
+reports/e3/visual_dax_results.json
+reports/e3/visual_files_changed.txt
+reports/e3/visuals/after/Customer & Channel Intelligence.png
+reports/e3/visuals/after/Executive Performance Overview.png
+reports/e3/visuals/after/Profitability Investigation.png
+reports/e3/visuals/before/Customer & Channel Intelligence.png
+reports/e3/visuals/before/Executive Performance Overview.png
+reports/e3/visuals/before/Profitability Investigation.png

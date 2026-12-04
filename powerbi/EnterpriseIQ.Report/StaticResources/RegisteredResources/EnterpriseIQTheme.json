@@ -1,0 +1,95 @@
+{
+  "name": "EnterpriseIQ Executive",
+  "dataColors": [
+    "#216D75",
+    "#233F60",
+    "#B27436",
+    "#9D4A48",
+    "#667F9A",
+    "#548C80"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#172B46",
+  "tableAccent": "#126B70",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#172B46"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#5D6F85"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#142D4E"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#5D6F85"
+              }
+            },
+            "fontSize": 10
+          }
+        ],
+        "legend": [
+          {
+            "fontSize": 10
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": true
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "fontSize": 25,
+            "color": {
+              "solid": {
+                "color": "#142D4E"
+              }
+            }
+          }
+        ],
+        "categoryLabels": [
+          {
+            "show": false
+          }
+        ],
+        "wordWrap": [
+          {
+            "show": true
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3F6FA"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

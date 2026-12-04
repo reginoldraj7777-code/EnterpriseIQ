@@ -1,0 +1,20 @@
+table 'Profit Bridge'
+	lineageTag: e2704178-6ce9-4447-b128-67d6607486d8
+
+	column Stage
+		dataType: string
+		lineageTag: e8a78c53-bbe8-4a72-b449-28439063bddb
+		summarizeBy: none
+		sourceColumn: [Stage]
+		sortByColumn: Sort
+
+	column Sort
+		dataType: int64
+		lineageTag: 375677b9-b74d-4ef1-b386-6402614f7627
+		summarizeBy: none
+		sourceColumn: [Sort]
+
+	partition 'Profit Bridge' = calculated
+		mode: import
+		source = DATATABLE("Stage", STRING, "Sort", INTEGER, {{"Previous profit",1},{"Gross sales change",2},{"Discount change",3},{"Refund change",4},{"COGS change",5},{"Current profit",6}})
+

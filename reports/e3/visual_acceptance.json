@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-03",
+  "project": "powerbi/EnterpriseIQ.pbip",
+  "acceptance": "ACCEPTED by owner with disclosed limitations",
+  "desktop": "2.156.951.0",
+  "final_capture_pid": 21624,
+  "visual_review": "PASS at captured default state and size",
+  "pointer_and_keyboard_interactions": "January North + Web owner-confirmed. Remaining selections, clear gesture, cross-filtering, keyboard and tooltips unverified.",
+  "backups": [
+    "20261202T224628667241Z",
+    "20261202T231032634186Z"
+  ],
+  "hash_verified_before_application": 89,
+  "preserved_model_project_and_query_sha256": {
+    "EnterpriseIQ.pbip": "f3788b3ccb8e13a05ea4ebaa2c788e3d8d079332ffd8291e9d3eba928194848e",
+    "measure_catalog.json": "40a2f898d75a39245011349db54ea7e32189cebe5613818f09b6977f88f59b28",
+    "EnterpriseIQ.SemanticModel/.platform": "3a7d7a4352a46f5a2a7084da2b3b9664d87737c86a078a57fe5325a82e0c9af5",
+    "EnterpriseIQ.SemanticModel/definition.pbism": "ed99ec078efd2ff27fc1c65cc97902138d7d3c438acdb7770ae37dc71c7f06c8",
+    "EnterpriseIQ.SemanticModel/diagramLayout.json": "5f5bf9080ee49e72038a5a0ebde581cebc869d93b4bb950d694750463a7a43f9",
+    "validation/01_financial_reconciliation.dax": "a847a587280e7b4a08064d6898b47b357b2c255ebce7d97357adcddb465baf3f",
+    "validation/02_filter_and_empty_checks.dax": "0602654971f6ddc500a36cca6891b916415f6dab940072bea84e6e267a668b68",
+    "validation/03_dimensions_and_bridge.dax": "15177027c66d0338ac58c2a99226d15348f79003ee7f9fa50ae1192b1dc7fda4",
+    "EnterpriseIQ.SemanticModel/DAXQueries/Query 1.dax": "0602654971f6ddc500a36cca6891b916415f6dab940072bea84e6e267a668b68",
+    "EnterpriseIQ.SemanticModel/definition/database.tmdl": "822c914b643bca32bb20abd8a762df8204a1b9ef02acc2bc7348727f6699cb96",
+    "EnterpriseIQ.SemanticModel/definition/expressions.tmdl": "f15f078ff8b96d2045b7c9f23b1e0face8402cc43c62db463aa4a781f276c2f0",
+    "EnterpriseIQ.SemanticModel/definition/model.tmdl": "16131cdefec9cde5676a781fc1806356e32ff6cdfbad45bad38bf5b0ef3d843c",
+    "EnterpriseIQ.SemanticModel/definition/relationships.tmdl": "8d0787e72d8a208db2585e3c7ea6a72f15733628c32a761b9a17fc4049eb0fd0",
+    "EnterpriseIQ.SemanticModel/definition/cultures/en-US.tmdl": "1109e38ebc2a662c6ac3926717b17f040c1ee6812d0a3de88d781cdfac626d19",
+    "EnterpriseIQ.SemanticModel/definition/tables/Channels.tmdl": "597ca2e92d7a428954b30dd7db622175370b3d322600ce11e55a32a9175e018a",
+    "EnterpriseIQ.SemanticModel/definition/tables/Customers.tmdl": "8af0fa2641b3b23678ebfa3f4297dcb41d4524fb2255549b5beff3be075e838e",
+    "EnterpriseIQ.SemanticModel/definition/tables/Date.tmdl": "e0f321256a3f3e95ea298c7bb78ee23955ec571901838605dabeb3573776daf1",
+    "EnterpriseIQ.SemanticModel/definition/tables/Model Info.tmdl": "a3b6094c9a0fce273c10fdb9e211aeabdb11ca821fe474a48efba3e07f2493fa",
+    "EnterpriseIQ.SemanticModel/definition/tables/Products.tmdl": "cd8be960e6e3cca98ca322b7519f115d16764c2ff3398071e7097cf5f657091e",
+    "EnterpriseIQ.SemanticModel/definition/tables/Profit Bridge.tmdl": "56fa2c64a8707e688d0990a80cab2069b4597f3e39695492499703d4d53b1952",
+    "EnterpriseIQ.SemanticModel/definition/tables/Promotions.tmdl": "4dd2e6655c77cad0fdd7c25bcc009a775de32a7647f5eb11198abf5de61a58a4",
+    "EnterpriseIQ.SemanticModel/definition/tables/Regions.tmdl": "dc8c25bd2723772260560d00fe74505d1993c8d0d73263add31cd415de15b9bc",
+    "EnterpriseIQ.SemanticModel/definition/tables/Sales.tmdl": "fc3ca293896aab63bca264000bdeb2058d0a7fcb7f756367387ffec3daf1521f",
+    "EnterpriseIQ.SemanticModel/definition/tables/_Measures.tmdl": "46e4e44300a925f817cea4706ce1c51b3d24e9f52949656f73d141709ce5f9a2"
+  },
+  "pages": {
+    "Executive Performance Overview": {
+      "visuals": 16,
+      "dropdowns": 3,
+      "overlaps": 0,
+      "explicit_filter_routes": [
+        {
+          "source": "e3_region",
+          "target": "e3_revenue_trend",
+          "type": "DataFilter"
+        },
+        {
+          "source": "e3_region",
+          "target": "e3_channel",
+          "type": "DataFilter"
+        },
+        {
+          "source": "e3_region",
+          "target": "e3_product",
+          "type": "DataFilter"
+        },
+        {
+          "source": "e3_channel",
+          "target": "e3_region",
+          "type": "DataFilter"
+        },
+        {
+          "source": "e3_channel",
+          "target": "e3_revenue_trend",
+          "type": "DataFilter"
+        }
+      ],
+      "screenshots": {
+        "before": {
+          "path": "reports/e3/visuals/before/Executive Performance Overview.png",
+          "sha256": "62d7061dc0b417c6759ce1a77edcf84cd40ea7ac1495d0cca4fde22ee5757c25",
+          "pixels": [
+            1517,
+            812
+          ]
+        },
+        "after": {
+          "path": "reports/e3/visuals/after/Executive Performance Overview.png",
+          "sha256": "5f07d517b10a0bb60950a2b78e2bb710bcd513b669454ca284123e79fd5ca0f3",
+          "pixels": [
+            1517,
+            812
+          ]
+        }
+      }
+    },
+    "Profitability Investigation": {
+      "visuals": 17,
+      "dropdowns": 3,
+      "overlaps": 0,
+      "explicit_filter_routes": [
+        {
+          "source": "e3_product_profit",
+          "target": "e3_bridge",
+          "type": "DataFilter"
+        },
+        {
+          "source": "e3_product_profit",
+          "target": "e3_costs",
+          "type": "DataFilter"
+        },
+        {
+          "source": "e3_product_profit",
+          "target": "e3_segment_profit",
+          "type": "DataFilter"
+        }
+      ],
+      "screenshots": {
+        "before": {
+          "path": "reports/e3/visuals/before/Profitability Investigation.png",
+          "sha256": "b494e50bca3aef8df7a687b9b75675c3a8a28e25239387c923646727d9e5dee0",
+          "pixels": [
+            1517,
+            812
+          ]
+        },
+        "after": {
+          "path": "reports/e3/visuals/after/Profitability Investigation.png",
+          "sha256": "20c71247dbb6358822b3227e88d23b98bddaaaeaadd404dec337d74fad89b764",
+          "pixels": [
+            1517,
+            812
+          ]
+        }
+      }
+    },
+    "Customer & Channel Intelligence": {
+      "visuals": 16,
+      "dropdowns": 3,
+      "overlaps": 0,
+      "explicit_filter_routes": [
+        {
+          "source": "e3_customer_table",
+          "target": "e3_channel_customer",
+          "type": "DataFilter"
+        },
+        {
+          "source": "e3_customer_table",
+          "target": "e3_region_customer",
+          "type": "DataFilter"
+        },
+        {
+          "source": "e3_customer_table",
+          "target": "e3_orders_trend",
+          "type": "DataFilter"
+        },
+        {
+          "source": "e3_channel_customer",
+          "target": "e3_customer_table",
+          "type": "DataFilter"
+        },
+        {
+          "source": "e3_channel_customer",
+          "target": "e3_region_customer",
+          "type": "DataFilter"
+        },
+        {
+          "source": "e3_channel_customer",
+          "target": "e3_orders_trend",
+          "type": "DataFilter"
+        }
+      ],
+      "screenshots": {
+        "before": {
+          "path": "reports/e3/visuals/before/Customer & Channel Intelligence.png",
+          "sha256": "97a0a75a78c66a2bcb2d6ef42e051168674201620338e604df9b7aec91b347ef",
+          "pixels": [
+            1517,
+            812
+          ]
+        },
+        "after": {
+          "path": "reports/e3/visuals/after/Customer & Channel Intelligence.png",
+          "sha256": "5f96ccdb4fb1cf705ccfa0a6508bbd164810494295de542a9632256cfd1745b4",
+          "pixels": [
+            1517,
+            812
+          ]
+        }
+      }
+    }
+  },
+  "report_assets_changed": 55,
+  "report_schemas_checked": 55,
+  "field_projections_checked": 66,
+  "measure_count": 58,
+  "relationships": 6,
+  "test_counts": {
+    "tests": 75,
+    "skipped": 3,
+    "failures": 0,
+    "errors": 0
+  },
+  "passed": 72,
+  "query03_verified_row_counts": [
+    8,
+    6,
+    4,
+    6
+  ],
+  "dax_evidence": "visual_dax_results.json",
+  "desktop_refresh_and_queries_01_02": "Passed as reported by user before redesign",
+  "filter_calculations": "Desktop model checks passed. User confirmed the January selection.",
+  "owner_confirmed_january_north_web": {
+    "revenue_eur": 2575,
+    "profit_eur": 1015,
+    "margin_percent": 39.42
+  },
+  "release_state": "Saved PBIR contains no active predicates; final Desktop captures showed All for all nine slicers and cleared company totals."
+}

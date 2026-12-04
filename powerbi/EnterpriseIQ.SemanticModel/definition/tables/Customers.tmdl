@@ -1,0 +1,58 @@
+table Customers
+	lineageTag: 9ea0d064-3a66-462b-9aec-2e6b221b7d7a
+
+	column customer_id
+		dataType: string
+		lineageTag: aecfe2e2-2ee5-4f68-afe2-c104c46d4586
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column region_id
+		dataType: string
+		lineageTag: c40517d8-0898-420c-825a-bb13a9abbd2a
+		summarizeBy: none
+		sourceColumn: region_id
+
+	column segment
+		dataType: string
+		lineageTag: 6377b3bb-0edb-44f1-a507-ae76da7518dd
+		summarizeBy: none
+		sourceColumn: segment
+
+	column created_on
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: bb8dfc60-760f-4fb4-8496-96e454d983b3
+		summarizeBy: none
+		sourceColumn: created_on
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column source_load_id
+		dataType: string
+		isHidden
+		lineageTag: d98731d5-7672-4728-a943-fc75a948ea69
+		summarizeBy: none
+		sourceColumn: source_load_id
+
+	column source_row
+		dataType: int64
+		isHidden
+		lineageTag: a2ab394d-6a54-4fbb-a537-cc50b1d46cfb
+		summarizeBy: none
+		sourceColumn: source_row
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Raw = if ConnectionMode = "PostgreSQL" then
+				        PostgreSQL.Database(PgServer, PgDatabase, [CreateNavigationProperties=false, CommandTimeout=#duration(0,0,2,0)]){[Schema="e2_marts",Item="dim_customers"]}[Data]
+				    else if ConnectionMode = "Verified CSV fallback" then
+				        Table.PromoteHeaders(Csv.Document(File.Contents(ExportFolder & "\SYNTHETIC_dim_customers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true])
+				    else error "Choose PostgreSQL or Verified CSV fallback explicitly",
+				    Nullable = if Table.HasColumns(Raw, "promotion_id") then Table.ReplaceValue(Raw, "", null, Replacer.ReplaceValue, {"promotion_id"}) else Raw,
+				    Typed = Table.TransformColumnTypes(Nullable, {{"customer_id", type text}, {"region_id", type text}, {"segment", type text}, {"created_on", type date}, {"source_load_id", type text}, {"source_row", Int64.Type}}, "en-US")
+				in
+				    Typed
+

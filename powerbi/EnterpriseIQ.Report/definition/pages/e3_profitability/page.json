@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e3_profitability",
+  "displayName": "Profitability Investigation",
+  "displayOption": "FitToPage",
+  "width": 1440,
+  "height": 995,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EDF2F3'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "e3_product_profit",
+      "target": "e3_bridge",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e3_product_profit",
+      "target": "e3_costs",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e3_product_profit",
+      "target": "e3_segment_profit",
+      "type": "DataFilter"
+    }
+  ]
+}

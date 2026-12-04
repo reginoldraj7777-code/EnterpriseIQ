@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "4c3c52847d7d700a3d55",
+    "e3_profitability",
+    "e3_customer_channel"
+  ],
+  "activePageName": "4c3c52847d7d700a3d55"
+}

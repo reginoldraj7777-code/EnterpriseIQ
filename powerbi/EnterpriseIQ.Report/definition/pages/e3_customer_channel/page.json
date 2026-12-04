@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e3_customer_channel",
+  "displayName": "Customer & Channel Intelligence",
+  "displayOption": "FitToPage",
+  "width": 1440,
+  "height": 966,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EDF2F3'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "e3_customer_table",
+      "target": "e3_channel_customer",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e3_customer_table",
+      "target": "e3_region_customer",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e3_customer_table",
+      "target": "e3_orders_trend",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e3_channel_customer",
+      "target": "e3_customer_table",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e3_channel_customer",
+      "target": "e3_region_customer",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e3_channel_customer",
+      "target": "e3_orders_trend",
+      "type": "DataFilter"
+    }
+  ]
+}
