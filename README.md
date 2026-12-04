@@ -64,4 +64,6 @@ The runner uses a disposable, loopback-only PostgreSQL instance and prints the e
 
 ## Scope and limitations
 
-The retail and pricing evidence covers two synthetic order months. The independent U.S. forecast uses revised public observations and one-month-ahead rolling tests. The interval covered all 36 holdout months but was too wide to demonstrate sensitive anomaly detection. The approved E3 report carries disclosed manual interaction limits. Cloud deployment, GitHub-hosted CI execution and production-scale performance remain unverified. [Final requirements audit](docs/15_RELEASE_AUDIT.md) · [Execution tracker](docs/05_EXECUTION_TRACKER_AND_HANDOFF.md)
+The retail and pricing evidence covers two synthetic order months. The independent U.S. forecast uses revised public observations and one-month-ahead rolling tests. The interval covered all 36 holdout months but was too wide to demonstrate sensitive anomaly detection. The approved E3 report carries disclosed manual interaction limits. Power BI Service deployment and production-scale performance remain unverified.
+
+GitHub Actions verified the published v1.0.0 commit `f6492b84f3e2721a3cb1a1531fb2ae19bc7e4200` on push. All 95 Python tests and 183 dbt tests passed. The Monday 06:17 UTC schedule was active at the 4 December 2026 release check, with zero scheduled runs recorded. [Hosted run 47440963164](https://github.com/reginoldraj7777-code/EnterpriseIQ/actions/runs/47440963164) · [Final requirements audit](docs/15_RELEASE_AUDIT.md) · [Execution tracker](docs/05_EXECUTION_TRACKER_AND_HANDOFF.md)

@@ -2,11 +2,15 @@
 
 Milestone commit IDs and recovery paths below identify private development snapshots. The public release starts its own history at v1.0.0.
 
+## Public release verification
+
+GitHub published the annotated v1.0.0 tag at `f6492b84f3e2721a3cb1a1531fb2ae19bc7e4200`. The push-triggered workflow passed 95 Python tests and 183 dbt tests, built 28 models, reconciled all four financial layers and uploaded the verification artifact. At the 4 December 2026 release check, GitHub listed zero scheduled runs. [Release](https://github.com/reginoldraj7777-code/EnterpriseIQ/releases/tag/v1.0.0) · [Hosted run 47440963164](https://github.com/reginoldraj7777-code/EnterpriseIQ/actions/runs/47440963164)
+
 ## E5 local release and final audit · 4 December 2026
 
 E4 was approved and committed locally at `8327c45b501f091478b3dee23b06149a4bb53cf8`. E5 adds an isolated public-data forecast and anomaly review, a disposable end-to-end release runner, GitHub workflow, Excel forecast scorecard, case study, demonstration and cold-start guide. Model selection used 2015–19, calibration used 2020–22 and the 2023–25 holdout contained 36 monthly forecasts. The selected seasonal baseline achieved 7.17% WAPE.
 
-A fresh Python 3.12 environment and source copy passed all 95 regression tests, 183 dbt tests and four-layer reconciliation. The exported E4 report matched after accounting for the new load ID. The original demonstration warehouse retained its accepted load and 588 completed lines. Hosted CI and publication await authorization. [Local build evidence](../reports/e5/clean-build.json) · [Final audit](15_RELEASE_AUDIT.md)
+A fresh Python 3.12 environment and source copy passed all 95 regression tests, 183 dbt tests and four-layer reconciliation. The exported E4 report matched after accounting for the new load ID. The original demonstration warehouse retained its accepted load and 588 completed lines. At this local checkpoint, hosted CI and publication were pending. [Local build evidence](../reports/e5/clean-build.json) · [Final audit](15_RELEASE_AUDIT.md)
 
 ## E3 release and E4 investigation · 3 December 2026
 
